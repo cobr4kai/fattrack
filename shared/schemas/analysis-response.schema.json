@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeanCheckAnalysisResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quality_pass",
+    "quality_issues",
+    "body_fat_range_low",
+    "body_fat_range_high",
+    "confidence",
+    "summary",
+    "limitations",
+    "recapture_guidance"
+  ],
+  "properties": {
+    "quality_pass": { "type": "boolean" },
+    "quality_issues": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "maxItems": 8
+    },
+    "body_fat_range_low": {
+      "type": ["number", "null"],
+      "minimum": 2,
+      "maximum": 70
+    },
+    "body_fat_range_high": {
+      "type": ["number", "null"],
+      "minimum": 2,
+      "maximum": 70
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "limitations": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "recapture_guidance": { "type": "string", "minLength": 1, "maxLength": 280 }
+  }
+}

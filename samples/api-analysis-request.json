@@ -1,0 +1,39 @@
+{
+  "images": {
+    "front": {
+      "pose": "front",
+      "mimeType": "image/jpeg",
+      "base64Data": "BASE64_FRONT_IMAGE",
+      "width": 1200,
+      "height": 1600
+    },
+    "side": {
+      "pose": "side",
+      "mimeType": "image/jpeg",
+      "base64Data": "BASE64_SIDE_IMAGE",
+      "width": 1200,
+      "height": 1600
+    },
+    "back": {
+      "pose": "back",
+      "mimeType": "image/jpeg",
+      "base64Data": "BASE64_BACK_IMAGE",
+      "width": 1200,
+      "height": 1600
+    }
+  },
+  "inputs": {
+    "heightCm": 178,
+    "weightKg": 81.4,
+    "sex": "male",
+    "ageYears": 31,
+    "waistCm": 89
+  },
+  "client": {
+    "platform": "ios",
+    "appVersion": "1.0",
+    "buildNumber": "1",
+    "locale": "en-US",
+    "timezone": "America/Los_Angeles"
+  }
+}

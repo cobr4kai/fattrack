@@ -1,0 +1,70 @@
+{
+  "model": "gpt-5.4",
+  "max_output_tokens": 400,
+  "input": [
+    {
+      "role": "system",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "You are analyzing standardized fitness progress photos for wellness tracking only. You are not a clinician and must not make medical, diagnostic, or treatment claims. Estimate an overall body-fat range only when image quality is sufficient. Never provide an exact body-fat percentage. Use short, neutral, non-judgmental language. If quality is inadequate, set quality_pass to false, provide quality_issues, provide recapture_guidance, and set both range values to null."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "Task: evaluate three standardized physique photos (front, side, back) plus basic body inputs. Return only the JSON object required by the schema. Inputs: height_cm=177, weight_kg=82, sex=male, age_years=33, waist_cm=86. Remember: this is for wellness tracking only, not for diagnosis or medical decisions."
+        },
+        {
+          "type": "input_image",
+          "image_url": "data:image/jpeg;base64,__BASE64_JPEG_FRONT__",
+          "detail": "auto"
+        },
+        {
+          "type": "input_image",
+          "image_url": "data:image/jpeg;base64,__BASE64_JPEG_SIDE__",
+          "detail": "auto"
+        },
+        {
+          "type": "input_image",
+          "image_url": "data:image/jpeg;base64,__BASE64_JPEG_BACK__",
+          "detail": "auto"
+        }
+      ]
+    }
+  ],
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "leancheck_analysis",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quality_pass",
+          "quality_issues",
+          "body_fat_range_low",
+          "body_fat_range_high",
+          "confidence",
+          "summary",
+          "limitations",
+          "recapture_guidance"
+        ],
+        "properties": {
+          "quality_pass": { "type": "boolean" },
+          "quality_issues": { "type": "array", "items": { "type": "string" }, "maxItems": 8 },
+          "body_fat_range_low": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+          "body_fat_range_high": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+          "summary": { "type": "string" },
+          "limitations": { "type": "string" },
+          "recapture_guidance": { "type": "string" }
+        }
+      },
+      "strict": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "quality_pass": true,
+  "quality_issues": [],
+  "body_fat_range_low": 16,
+  "body_fat_range_high": 20,
+  "confidence": "medium",
+  "summary": "The photos and measurements support a moderate-confidence body composition estimate within this range.",
+  "limitations": "Photo-based estimates depend on pose, lighting, clothing, and image quality, so the range should be used for trend tracking only.",
+  "recapture_guidance": "Use the same lighting, posture, and distance next time for better consistency."
+}

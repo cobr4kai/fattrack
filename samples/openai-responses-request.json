@@ -1,0 +1,87 @@
+{
+  "model": "gpt-5.4",
+  "store": false,
+  "max_output_tokens": 400,
+  "reasoning": {
+    "effort": "medium"
+  },
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "leancheck_analysis",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quality_pass",
+          "quality_issues",
+          "body_fat_range_low",
+          "body_fat_range_high",
+          "confidence",
+          "summary",
+          "limitations",
+          "recapture_guidance"
+        ],
+        "properties": {
+          "quality_pass": { "type": "boolean" },
+          "quality_issues": { "type": "array", "items": { "type": "string" }, "maxItems": 8 },
+          "body_fat_range_low": {
+            "anyOf": [
+              { "type": "number", "minimum": 2, "maximum": 70 },
+              { "type": "null" }
+            ]
+          },
+          "body_fat_range_high": {
+            "anyOf": [
+              { "type": "number", "minimum": 2, "maximum": 70 },
+              { "type": "null" }
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 280 },
+          "limitations": { "type": "string", "minLength": 1, "maxLength": 280 },
+          "recapture_guidance": { "type": "string", "minLength": 1, "maxLength": 280 }
+        }
+      }
+    }
+  },
+  "input": [
+    {
+      "role": "system",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "You are analyzing standardized fitness progress photos for wellness tracking only. You are not a clinician and must not make medical, diagnostic, or treatment claims. Estimate an overall body-fat range only when image quality is sufficient."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "Task: evaluate three standardized physique photos (front, side, back) plus basic body inputs. Return only the JSON object required by the schema. Inputs: height_cm=178, weight_kg=81.4, sex=male, age_years=31, waist_cm=89."
+        },
+        {
+          "type": "input_image",
+          "image_url": "data:image/jpeg;base64,BASE64_FRONT_IMAGE",
+          "detail": "auto"
+        },
+        {
+          "type": "input_image",
+          "image_url": "data:image/jpeg;base64,BASE64_SIDE_IMAGE",
+          "detail": "auto"
+        },
+        {
+          "type": "input_image",
+          "image_url": "data:image/jpeg;base64,BASE64_BACK_IMAGE",
+          "detail": "auto"
+        }
+      ]
+    }
+  ]
+}

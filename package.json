@@ -1,0 +1,14 @@
+{
+  "name": "leancheck-monorepo",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "backend"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace @leancheck/shared",
+    "build:backend": "npm run build --workspace @leancheck/backend",
+    "test:backend": "npm run test --workspace @leancheck/backend",
+    "typecheck:backend": "npm run typecheck --workspace @leancheck/backend"
+  }
+}

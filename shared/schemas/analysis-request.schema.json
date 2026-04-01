@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeanCheckAnalysisRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["images", "inputs", "client"],
+  "properties": {
+    "images": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["front", "side", "back"],
+      "properties": {
+        "front": { "$ref": "#/$defs/frontImagePayload" },
+        "side": { "$ref": "#/$defs/sideImagePayload" },
+        "back": { "$ref": "#/$defs/backImagePayload" }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heightCm", "weightKg", "sex"],
+      "properties": {
+        "heightCm": { "type": "number", "exclusiveMinimum": 0, "maximum": 272 },
+        "weightKg": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 },
+        "sex": {
+          "type": "string",
+          "enum": ["male", "female", "unspecified"]
+        },
+        "ageYears": { "type": "integer", "exclusiveMinimum": 0, "maximum": 120 },
+        "waistCm": { "type": "number", "exclusiveMinimum": 0, "maximum": 250 }
+      }
+    },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "appVersion", "buildNumber", "locale"],
+      "properties": {
+        "platform": { "type": "string", "const": "ios" },
+        "appVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "buildNumber": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "locale": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    }
+  },
+  "$defs": {
+    "imagePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pose", "mimeType", "base64Data"],
+      "properties": {
+        "pose": {
+          "type": "string",
+          "enum": ["front", "side", "back"]
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/heic", "image/heif"]
+        },
+        "base64Data": {
+          "type": "string",
+          "minLength": 100
+        },
+        "width": { "type": "integer", "exclusiveMinimum": 0, "maximum": 4000 },
+        "height": { "type": "integer", "exclusiveMinimum": 0, "maximum": 4000 }
+      }
+    },
+    "frontImagePayload": {
+      "allOf": [
+        { "$ref": "#/$defs/imagePayload" },
+        { "type": "object", "properties": { "pose": { "const": "front" } } }
+      ]
+    },
+    "sideImagePayload": {
+      "allOf": [
+        { "$ref": "#/$defs/imagePayload" },
+        { "type": "object", "properties": { "pose": { "const": "side" } } }
+      ]
+    },
+    "backImagePayload": {
+      "allOf": [
+        { "$ref": "#/$defs/imagePayload" },
+        { "type": "object", "properties": { "pose": { "const": "back" } } }
+      ]
+    }
+  }
+}
