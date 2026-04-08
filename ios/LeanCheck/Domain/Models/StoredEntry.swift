@@ -1,6 +1,19 @@
 import Foundation
 import SwiftData
 
+struct EstimatedMassBreakdown: Equatable {
+    let leanMassPounds: Double
+    let fatMassPounds: Double
+
+    var leanMassRoundedPounds: Int {
+        Int(leanMassPounds.rounded())
+    }
+
+    var fatMassRoundedPounds: Int {
+        Int(fatMassPounds.rounded())
+    }
+}
+
 @Model
 final class StoredEntry {
     @Attribute(.unique) var id: UUID
@@ -74,6 +87,21 @@ final class StoredEntry {
         return (rangeLow + rangeHigh) / 2
     }
 
+    var estimatedMassBreakdownPounds: EstimatedMassBreakdown? {
+        guard let midpoint else {
+            return nil
+        }
+
+        let weightPounds = weightKg * 2.20462
+        let fatMassPounds = weightPounds * (midpoint / 100)
+        let leanMassPounds = weightPounds - fatMassPounds
+
+        return EstimatedMassBreakdown(
+            leanMassPounds: leanMassPounds,
+            fatMassPounds: fatMassPounds
+        )
+    }
+
     var displayRange: String {
         guard let rangeLow, let rangeHigh else {
             return "No estimate"
@@ -82,4 +110,3 @@ final class StoredEntry {
         return "\(Int(rangeLow.rounded()))-\(Int(rangeHigh.rounded()))%"
     }
 }
-

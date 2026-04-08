@@ -64,6 +64,17 @@ struct TrackHomeView: View {
         return "\(direction) \(rounded) pt\(rounded == 1 ? "" : "s") since \(trendData.first?.label ?? "start")"
     }
 
+    private var homeMassBreakdown: HomeMassBreakdown {
+        if let breakdown = latestEntry?.estimatedMassBreakdownPounds {
+            return HomeMassBreakdown(
+                leanMassText: "\(breakdown.leanMassRoundedPounds) lb",
+                fatMassText: "\(breakdown.fatMassRoundedPounds) lb"
+            )
+        }
+
+        return .sample
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -77,15 +88,15 @@ struct TrackHomeView: View {
 
                 HStack(spacing: 12) {
                     MetricStatCard(
-                        label: "Check-ins",
-                        value: "\(max(entries.count, trendData.count))",
-                        detail: entries.isEmpty ? "preview history" : "saved so far"
+                        label: "Lean mass",
+                        value: homeMassBreakdown.leanMassText,
+                        detail: "estimated"
                     )
 
                     MetricStatCard(
-                        label: "Best streak",
-                        value: entries.isEmpty ? "3" : "\(max(1, min(entries.count, 3)))",
-                        detail: "weeks"
+                        label: "Fat mass",
+                        value: homeMassBreakdown.fatMassText,
+                        detail: "estimated"
                     )
                 }
 
@@ -309,4 +320,14 @@ private struct TrendDatum: Identifiable {
         self.value = value
         self.isLatest = isLatest
     }
+}
+
+private struct HomeMassBreakdown {
+    let leanMassText: String
+    let fatMassText: String
+
+    static let sample = HomeMassBreakdown(
+        leanMassText: "144 lb",
+        fatMassText: "34 lb"
+    )
 }
