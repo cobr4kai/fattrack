@@ -9,6 +9,7 @@
     "body_fat_range_low",
     "body_fat_range_high",
     "confidence",
+    "explanation_bullets",
     "summary",
     "limitations",
     "recapture_guidance"
@@ -33,6 +34,11 @@
     "confidence": {
       "type": "string",
       "enum": ["low", "medium", "high"]
+    },
+    "explanation_bullets": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 220 },
+      "maxItems": 4
     },
     "summary": { "type": "string", "minLength": 1, "maxLength": 280 },
     "limitations": { "type": "string", "minLength": 1, "maxLength": 280 },
