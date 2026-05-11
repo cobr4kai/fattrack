@@ -61,6 +61,29 @@ export const NormalizedAnalysisResultSchema = AnalysisResultSchema.superRefine(
           message: "Failed-quality analyses must not include an estimate."
         });
       }
+
+      if (value.explanation_bullets.length !== 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Failed-quality analyses must not include explanation bullets."
+        });
+      }
+
+      return;
+    }
+
+    if (value.explanation_bullets.length !== 4) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Successful analyses must include exactly four explanation bullets."
+      });
+    }
+
+    if (value.body_fat_range_low === null || value.body_fat_range_high === null) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Successful analyses must include an estimate range."
+      });
     }
 
     if (

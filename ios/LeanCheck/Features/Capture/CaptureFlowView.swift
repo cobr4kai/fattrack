@@ -256,9 +256,11 @@ private enum CaptureStage {
 private struct PoseCaptureTile: View {
     let title: String
     let detail: String
-    let onPickerFailure: (String) -> Void
 
     @Binding var image: UIImage?
+
+    let onPickerFailure: (String) -> Void
+
     @State private var isShowingCamera = false
     @State private var pickerItem: PhotosPickerItem?
     @State private var pickerTask: Task<Void, Never>?

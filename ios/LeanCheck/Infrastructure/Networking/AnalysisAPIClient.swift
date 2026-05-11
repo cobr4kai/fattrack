@@ -95,16 +95,22 @@ private struct RequestProofOfWork {
     private static func hasLeadingZeroBits(_ digest: SHA256Digest, difficultyBits: Int) -> Bool {
         guard difficultyBits > 0 else { return true }
 
+        let bytes = Array(digest)
         let fullBytes = difficultyBits / 8
         let remainingBits = difficultyBits % 8
 
-        for index in 0..<fullBytes where digest[digest.index(digest.startIndex, offsetBy: index)] != 0 {
+        guard fullBytes <= bytes.count else {
+            return false
+        }
+
+        for index in 0..<fullBytes where bytes[index] != 0 {
             return false
         }
 
         guard remainingBits > 0 else { return true }
+        guard fullBytes < bytes.count else { return false }
 
-        let nextByte = digest[digest.index(digest.startIndex, offsetBy: fullBytes)]
+        let nextByte = bytes[fullBytes]
         let mask = UInt8.max << (8 - remainingBits)
         return (nextByte & mask) == 0
     }

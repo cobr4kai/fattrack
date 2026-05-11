@@ -1,3 +1,4 @@
+import { NormalizedAnalysisResultSchema } from "@leancheck/shared";
 import { describe, expect, it } from "vitest";
 import { UpstreamServiceError } from "../src/lib/errors.js";
 import { normalizeAnalysisResult } from "../src/services/normalize-analysis.js";
@@ -105,5 +106,49 @@ describe("normalizeAnalysisResult", () => {
         recapture_guidance: "Guidance"
       })
     ).toThrow(UpstreamServiceError);
+  });
+
+  it("keeps the normalized shared contract aligned with quality and bullet rules", () => {
+    expect(
+      NormalizedAnalysisResultSchema.safeParse({
+        quality_pass: true,
+        quality_issues: [],
+        body_fat_range_low: 18,
+        body_fat_range_high: 22,
+        confidence: "medium",
+        explanation_bullets: ["One", "Two", "Three", "Four"],
+        summary: "Summary",
+        limitations: "Limitations",
+        recapture_guidance: "Guidance"
+      }).success
+    ).toBe(true);
+
+    expect(
+      NormalizedAnalysisResultSchema.safeParse({
+        quality_pass: false,
+        quality_issues: ["low light"],
+        body_fat_range_low: null,
+        body_fat_range_high: null,
+        confidence: "low",
+        explanation_bullets: [],
+        summary: "Summary",
+        limitations: "Limitations",
+        recapture_guidance: "Guidance"
+      }).success
+    ).toBe(true);
+
+    expect(
+      NormalizedAnalysisResultSchema.safeParse({
+        quality_pass: false,
+        quality_issues: ["low light"],
+        body_fat_range_low: null,
+        body_fat_range_high: null,
+        confidence: "low",
+        explanation_bullets: ["Should not be present"],
+        summary: "Summary",
+        limitations: "Limitations",
+        recapture_guidance: "Guidance"
+      }).success
+    ).toBe(false);
   });
 });
