@@ -23,6 +23,7 @@ export function normalizeAnalysisResult(input: unknown): NormalizedAnalysisResul
   const limitations = parsed.limitations.trim();
   const recaptureGuidance = parsed.recapture_guidance.trim();
   const qualityIssues = parsed.quality_issues.map((issue) => issue.trim()).filter(Boolean);
+  const explanationBullets = parsed.explanation_bullets.map((bullet) => bullet.trim()).filter(Boolean);
 
   if (!parsed.quality_pass) {
     return {
@@ -31,6 +32,7 @@ export function normalizeAnalysisResult(input: unknown): NormalizedAnalysisResul
       body_fat_range_low: null,
       body_fat_range_high: null,
       confidence: "low",
+      explanation_bullets: [],
       summary,
       limitations,
       recapture_guidance: recaptureGuidance
@@ -46,12 +48,19 @@ export function normalizeAnalysisResult(input: unknown): NormalizedAnalysisResul
     );
   }
 
+  if (explanationBullets.length !== 4) {
+    throw new UpstreamServiceError(
+      "OpenAI returned a successful analysis without exactly four explanation bullets."
+    );
+  }
+
   const normalizedLow = Math.round(Math.min(low, high) * 10) / 10;
   const normalizedHigh = Math.round(Math.max(low, high) * 10) / 10;
 
   return {
     ...parsed,
     quality_issues: qualityIssues,
+    explanation_bullets: explanationBullets,
     body_fat_range_low: normalizedLow,
     body_fat_range_high: normalizedHigh,
     summary,

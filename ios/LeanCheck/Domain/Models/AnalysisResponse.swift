@@ -6,6 +6,7 @@ struct AnalysisResponse: Codable {
     let bodyFatRangeLow: Double?
     let bodyFatRangeHigh: Double?
     let confidence: ConfidenceLevel
+    let explanationBullets: [String]
     let summary: String
     let limitations: String
     let recaptureGuidance: String
@@ -16,6 +17,7 @@ struct AnalysisResponse: Codable {
         case bodyFatRangeLow = "body_fat_range_low"
         case bodyFatRangeHigh = "body_fat_range_high"
         case confidence
+        case explanationBullets = "explanation_bullets"
         case summary
         case limitations
         case recaptureGuidance = "recapture_guidance"
@@ -29,4 +31,3 @@ struct AnalysisResponse: Codable {
         return "\(Int(low.rounded()))-\(Int(high.rounded()))%"
     }
 }
-

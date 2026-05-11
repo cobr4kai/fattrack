@@ -46,6 +46,7 @@ export const AnalysisResultSchema = z.object({
   body_fat_range_low: z.number().min(2).max(70).nullable(),
   body_fat_range_high: z.number().min(2).max(70).nullable(),
   confidence: ConfidenceSchema,
+  explanation_bullets: z.array(z.string().min(1).max(220)).max(4),
   summary: z.string().min(1).max(280),
   limitations: z.string().min(1).max(280),
   recapture_guidance: z.string().min(1).max(280)
@@ -91,6 +92,7 @@ export const ANALYSIS_RESPONSE_JSON_SCHEMA = {
     "body_fat_range_low",
     "body_fat_range_high",
     "confidence",
+    "explanation_bullets",
     "summary",
     "limitations",
     "recapture_guidance"
@@ -112,6 +114,15 @@ export const ANALYSIS_RESPONSE_JSON_SCHEMA = {
       type: "string",
       enum: ["low", "medium", "high"]
     },
+    explanation_bullets: {
+      type: "array",
+      items: {
+        type: "string",
+        minLength: 1,
+        maxLength: 220
+      },
+      maxItems: 4
+    },
     summary: {
       type: "string",
       minLength: 1,
@@ -129,4 +140,3 @@ export const ANALYSIS_RESPONSE_JSON_SCHEMA = {
     }
   }
 } as const;
-

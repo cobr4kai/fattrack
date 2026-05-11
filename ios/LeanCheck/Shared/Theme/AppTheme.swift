@@ -1,25 +1,111 @@
 import SwiftUI
+import UIKit
 
 enum AppTheme {
-    static let background = Color(red: 0.051, green: 0.043, blue: 0.035)
-    static let secondaryBackground = Color(red: 0.11, green: 0.09, blue: 0.063)
-    static let tertiaryBackground = Color(red: 0.137, green: 0.11, blue: 0.075)
-    static let panelBackground = Color(red: 0.11, green: 0.09, blue: 0.063)
-    static let raisedBackground = Color(red: 0.137, green: 0.11, blue: 0.075)
-    static let textPrimary = Color(red: 0.929, green: 0.898, blue: 0.835)
-    static let textSecondary = Color(red: 0.478, green: 0.435, blue: 0.388)
-    static let textDim = Color(red: 0.29, green: 0.251, blue: 0.22)
-    static let divider = Color.white.opacity(0.07)
-    static let accent = Color(red: 0.788, green: 0.663, blue: 0.431)
-    static let accentDim = Color(red: 0.788, green: 0.663, blue: 0.431).opacity(0.14)
-    static let quietTint = Color(red: 0.427, green: 0.749, blue: 0.58)
-    static let warningTint = Color(red: 0.831, green: 0.569, blue: 0.353)
-    static let warningBackground = Color(red: 0.831, green: 0.569, blue: 0.353).opacity(0.12)
-    static let successBackground = Color(red: 0.427, green: 0.749, blue: 0.58).opacity(0.12)
-    static let heroBackground = Color(red: 0.11, green: 0.09, blue: 0.063)
-    static let heroEdge = Color.white.opacity(0.08)
-    static let sunTint = Color(red: 0.788, green: 0.663, blue: 0.431).opacity(0.18)
-    static let shadow = Color.black.opacity(0.32)
+    static let background = dynamicColor(
+        light: color(0.980, 0.961, 0.929),
+        dark: color(0.051, 0.043, 0.035)
+    )
+    static let secondaryBackground = dynamicColor(
+        light: color(0.957, 0.929, 0.878),
+        dark: color(0.110, 0.090, 0.063)
+    )
+    static let tertiaryBackground = dynamicColor(
+        light: color(0.937, 0.898, 0.831),
+        dark: color(0.137, 0.110, 0.075)
+    )
+    static let panelBackground = dynamicColor(
+        light: color(1.000, 1.000, 1.000),
+        dark: color(0.110, 0.090, 0.063)
+    )
+    static let raisedBackground = dynamicColor(
+        light: color(0.937, 0.898, 0.831),
+        dark: color(0.137, 0.110, 0.075)
+    )
+
+    static let textPrimary = dynamicColor(
+        light: color(0.110, 0.078, 0.043),
+        dark: color(0.929, 0.898, 0.835)
+    )
+    static let textSecondary = dynamicColor(
+        light: color(0.420, 0.357, 0.282),
+        dark: color(0.478, 0.435, 0.388)
+    )
+    static let textDim = dynamicColor(
+        light: color(0.690, 0.596, 0.502),
+        dark: color(0.290, 0.251, 0.220)
+    )
+
+    static let divider = dynamicColor(
+        light: color(0.000, 0.000, 0.000, alpha: 0.09),
+        dark: color(1.000, 1.000, 1.000, alpha: 0.07)
+    )
+    static let accent = dynamicColor(
+        light: color(0.620, 0.435, 0.173),
+        dark: color(0.788, 0.663, 0.431)
+    )
+    static let accentDim = dynamicColor(
+        light: color(0.620, 0.435, 0.173, alpha: 0.12),
+        dark: color(0.788, 0.663, 0.431, alpha: 0.14)
+    )
+    static let accentHighlight = dynamicColor(
+        light: color(0.773, 0.612, 0.341),
+        dark: color(0.910, 0.790, 0.540)
+    )
+    static let primaryButtonText = dynamicColor(
+        light: color(0.110, 0.078, 0.043),
+        dark: color(0.051, 0.043, 0.035)
+    )
+
+    static let quietTint = dynamicColor(
+        light: color(0.122, 0.478, 0.322),
+        dark: color(0.427, 0.749, 0.580)
+    )
+    static let warningTint = dynamicColor(
+        light: color(0.722, 0.384, 0.157),
+        dark: color(0.831, 0.569, 0.353)
+    )
+    static let warningBackground = dynamicColor(
+        light: color(0.722, 0.384, 0.157, alpha: 0.10),
+        dark: color(0.831, 0.569, 0.353, alpha: 0.12)
+    )
+    static let successBackground = dynamicColor(
+        light: color(0.122, 0.478, 0.322, alpha: 0.10),
+        dark: color(0.427, 0.749, 0.580, alpha: 0.12)
+    )
+
+    static let heroBackground = dynamicColor(
+        light: color(1.000, 1.000, 1.000),
+        dark: color(0.110, 0.090, 0.063)
+    )
+    static let heroEdge = dynamicColor(
+        light: color(0.000, 0.000, 0.000, alpha: 0.08),
+        dark: color(1.000, 1.000, 1.000, alpha: 0.08)
+    )
+    static let heroBackdropBottom = dynamicColor(
+        light: color(0.941, 0.910, 0.847),
+        dark: color(0.070, 0.055, 0.040)
+    )
+    static let sunTint = dynamicColor(
+        light: color(0.620, 0.435, 0.173, alpha: 0.12),
+        dark: color(0.788, 0.663, 0.431, alpha: 0.18)
+    )
+    static let shadow = dynamicColor(
+        light: color(0.000, 0.000, 0.000, alpha: 0.12),
+        dark: color(0.000, 0.000, 0.000, alpha: 0.32)
+    )
+
+    private static func dynamicColor(light: UIColor, dark: UIColor) -> Color {
+        Color(
+            uiColor: UIColor { traits in
+                traits.userInterfaceStyle == .dark ? dark : light
+            }
+        )
+    }
+
+    private static func color(_ red: Double, _ green: Double, _ blue: Double, alpha: Double = 1.0) -> UIColor {
+        UIColor(red: red, green: green, blue: blue, alpha: alpha)
+    }
 }
 
 enum AppTypography {

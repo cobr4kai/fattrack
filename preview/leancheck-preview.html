@@ -1,41 +1,77 @@
-<!doctype html>
-<html lang="en">
+﻿<!doctype html>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LeanCheck Dark Preview</title>
+  <title>LeanCheck Preview</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ─────────────────────────────────────────
-       PALETTE  ·  warm espresso + gold system
-       ───────────────────────────────────────── */
-    :root {
-      /* Backgrounds */
-      --bg-base:    #0d0b09;   /* deepest espresso */
-      --bg-raised:  #141009;   /* phone body */
-      --bg-card:    #1c1710;   /* cards */
-      --bg-hi:      #231c13;   /* elevated card / bio field */
-
-      /* Text */
-      --ink:   #ede5d5;        /* warm cream – primary */
-      --muted: #7a6f63;        /* warm grey-brown */
-      --dim:   #4a4038;        /* very muted labels */
-
-      /* Borders */
+    /* Palette: warm espresso + gold system */
+    :root, [data-theme="dark"] {
+      --bg-base:    #0d0b09;
+      --bg-raised:  #141009;
+      --bg-card:    #1c1710;
+      --bg-hi:      #231c13;
+      --ink:   #ede5d5;
+      --muted: #7a6f63;
+      --dim:   #4a4038;
       --line:  rgba(255,255,255,0.07);
       --faint: rgba(255,255,255,0.04);
-
-      /* Gold accent (from particle palette) */
       --gold:     #c9a96e;
       --gold-dim: rgba(201,169,110,0.14);
-
-      /* Semantic */
       --green:    #6dbf94;
       --green-bg: rgba(109,191,148,0.12);
       --amber:    #d4915a;
       --amber-bg: rgba(212,145,90,0.12);
       --danger:   #c0614a;
+      --body-grad-top: #100e0b;
+      --body-grad-spot1: rgba(201,169,110,0.06);
+      --body-grad-spot2: rgba(109,191,148,0.04);
+      --tabbar-bg: rgba(13,11,9,0.92);
+      --phone-border: rgba(255,255,255,0.09);
+      --phone-inset: rgba(255,255,255,0.06);
+      --rail-bg: rgba(255,255,255,0.025);
+      --rail-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      --phone-ring-shadow: 0 0 0 10px rgba(0,0,0,0.25);
+      --phone-drop-shadow: 0 40px 100px rgba(0,0,0,0.6);
+      --phone-notch: #0a0806;
+      --gold-edge: rgba(201,169,110,0.2);
+      --hover-faint: rgba(255,255,255,0.06);
+      --gold-ink: #0d0b09;
+    }
+
+    [data-theme="light"] {
+      --bg-base:    #faf5ed;
+      --bg-raised:  #f4ede0;
+      --bg-card:    #ffffff;
+      --bg-hi:      #efe5d4;
+      --ink:   #1c140b;
+      --muted: #6b5b48;
+      --dim:   #b09880;
+      --line:  rgba(0,0,0,0.09);
+      --faint: rgba(0,0,0,0.04);
+      --gold:     #9e6f2c;
+      --gold-dim: rgba(158,111,44,0.12);
+      --green:    #1f7a52;
+      --green-bg: rgba(31,122,82,0.10);
+      --amber:    #b86228;
+      --amber-bg: rgba(184,98,40,0.10);
+      --danger:   #a83020;
+      --body-grad-top: #f0e8d8;
+      --body-grad-spot1: rgba(158,111,44,0.06);
+      --body-grad-spot2: rgba(31,122,82,0.04);
+      --tabbar-bg: rgba(250,245,237,0.94);
+      --phone-border: rgba(0,0,0,0.12);
+      --phone-inset: rgba(0,0,0,0.03);
+      --rail-bg: rgba(0,0,0,0.025);
+      --rail-shadow: 0 18px 42px rgba(61,43,18,0.1);
+      --phone-ring-shadow: 0 0 0 8px rgba(0,0,0,0.05);
+      --phone-drop-shadow: 0 32px 80px rgba(74,54,26,0.14);
+      --phone-notch: #e6dccb;
+      --gold-edge: rgba(158,111,44,0.2);
+      --hover-faint: rgba(0,0,0,0.06);
+      --gold-ink: #1c140b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,14 +79,14 @@
     body {
       font-family: "DM Sans", sans-serif;
       background:
-        radial-gradient(ellipse at 30% 0%, rgba(201,169,110,0.06) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 100%, rgba(109,191,148,0.04) 0%, transparent 40%),
-        linear-gradient(180deg, #100e0b 0%, var(--bg-base) 100%);
+        radial-gradient(ellipse at 30% 0%, var(--body-grad-spot1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, var(--body-grad-spot2) 0%, transparent 40%),
+        linear-gradient(180deg, var(--body-grad-top) 0%, var(--bg-base) 100%);
       min-height: 100vh;
       color: var(--ink);
     }
 
-    /* ── Shell ── */
+    /* â”€â”€ Shell â”€â”€ */
     .shell {
       display: grid;
       grid-template-columns: 280px 390px;
@@ -61,16 +97,16 @@
       min-height: 100vh;
     }
 
-    /* ── Rail ── */
+    /* â”€â”€ Rail â”€â”€ */
     .rail {
       position: sticky;
       top: 40px;
-      background: rgba(255,255,255,0.025);
+      background: var(--rail-bg);
       border: 1px solid var(--line);
       border-radius: 28px;
       padding: 28px 24px;
       backdrop-filter: blur(20px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      box-shadow: var(--rail-shadow);
     }
     .rail-badge {
       display: inline-flex;
@@ -131,7 +167,7 @@
       background: var(--gold-dim);
       color: var(--gold);
       font-weight: 600;
-      border: 1px solid rgba(201,169,110,0.2);
+      border: 1px solid var(--gold-edge);
     }
 
     .change-note {
@@ -152,7 +188,7 @@
       text-transform: uppercase;
     }
 
-    /* ── Phone wrapper ── */
+    /* â”€â”€ Phone wrapper â”€â”€ */
     .phone-wrap {
       display: flex;
       flex-direction: column;
@@ -162,11 +198,11 @@
       width: 390px;
       background: var(--bg-raised);
       border-radius: 52px;
-      border: 1px solid rgba(255,255,255,0.09);
+      border: 1px solid var(--phone-border);
       box-shadow:
-        0 0 0 10px rgba(0,0,0,0.25),
-        0 40px 100px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(255,255,255,0.06);
+        var(--phone-ring-shadow),
+        var(--phone-drop-shadow),
+        inset 0 1px 0 var(--phone-inset);
       overflow: hidden;
       position: relative;
     }
@@ -175,7 +211,7 @@
       top: 0; left: 50%;
       transform: translateX(-50%);
       width: 120px; height: 36px;
-      background: #0a0806;
+      background: var(--phone-notch);
       border-radius: 0 0 22px 22px;
       z-index: 10;
     }
@@ -192,7 +228,7 @@
     }
     .status-icons { display: flex; gap: 4px; align-items: center; font-size: 11px; }
 
-    /* ── Screens ── */
+    /* â”€â”€ Screens â”€â”€ */
     .screen { display: none; flex-direction: column; min-height: 760px; }
     .screen.active { display: flex; }
     .scroll-area {
@@ -206,13 +242,13 @@
     }
     .scroll-area::-webkit-scrollbar { display: none; }
 
-    /* ── Tab bar ── */
+    /* â”€â”€ Tab bar â”€â”€ */
     .tab-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 10px 16px 30px;
       border-top: 1px solid var(--line);
-      background: rgba(13,11,9,0.92);
+      background: var(--tabbar-bg);
       backdrop-filter: blur(16px);
     }
     .tab {
@@ -233,7 +269,7 @@
     .tab.active { color: var(--gold); }
     .tab.active .tab-icon { transform: scale(1.12); }
 
-    /* ── Cards ── */
+    /* â”€â”€ Cards â”€â”€ */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--line);
@@ -285,28 +321,21 @@
       color: var(--ink);
     }
     .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    /* Confidence */
-    .confidence-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
+    .result-bullets { display: grid; gap: 12px; }
+    .result-bullet { display: flex; align-items: flex-start; gap: 10px; }
+    .result-bullet-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      margin-top: 6px;
+      flex-shrink: 0;
     }
-    .conf-track {
-      flex: 1;
-      height: 5px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 99px;
-      overflow: hidden;
+    .result-bullet-copy {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
     }
-    .conf-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #c9a96e, #e8c98a);
-      transition: width 700ms cubic-bezier(.4,0,.2,1);
-    }
-    .conf-label { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 
     /* Chart */
     .chart-wrap {
@@ -318,6 +347,36 @@
     .chart-head { padding: 14px 16px 4px; }
     .chart-head .eyebrow { margin-bottom: 0; }
     svg.trend { display: block; width: 100%; }
+    .chart-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .range-picker {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .range-btn {
+      border: 1px solid var(--line);
+      background: var(--bg-hi);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font: 600 11px "DM Sans", sans-serif;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: 140ms ease;
+    }
+    .range-btn:hover {
+      border-color: var(--gold-edge);
+      color: var(--ink);
+    }
+    .range-btn.active {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border-color: var(--gold);
+    }
 
     /* CTA buttons */
     .cta {
@@ -333,7 +392,7 @@
     }
     .cta-primary {
       background: var(--gold);
-      color: #0d0b09;
+      color: var(--gold-ink);
     }
     .cta-primary:hover { background: #d4b87a; transform: translateY(-1px); }
     .cta-ghost {
@@ -341,7 +400,7 @@
       color: var(--muted);
       border: 1px solid var(--line);
     }
-    .cta-ghost:hover { background: rgba(255,255,255,0.06); color: var(--ink); }
+    .cta-ghost:hover { background: var(--hover-faint); color: var(--ink); }
 
     /* Delta pill */
     .delta-pill {
@@ -389,6 +448,44 @@
     }
     .badge-hi  { background: var(--green-bg); color: var(--green); }
     .badge-med { background: var(--amber-bg); color: var(--amber); }
+    .history-table {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .history-table-row {
+      display: grid;
+      grid-template-columns: 72px 50px 70px 70px;
+      gap: 0;
+      align-items: center;
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+    }
+    .history-table-row:first-child {
+      border-top: none;
+    }
+    .history-table-head {
+      color: var(--dim);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .history-table-cell {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .history-table-cell.primary {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .history-table-cell.right {
+      text-align: right;
+    }
 
     /* Photo slots */
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -463,14 +560,62 @@
       border: 1px solid var(--line);
       border-radius: 18px;
     }
+    .appearance-item {
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .appearance-copy {
+      flex: 1;
+    }
     .privacy-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
     .privacy-title { font-size: 13.5px; font-weight: 600; margin-bottom: 3px; color: var(--ink); }
     .privacy-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .switch-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .switch-toggle input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .switch-track {
+      width: 50px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--bg-hi);
+      border: 1px solid var(--line);
+      padding: 3px;
+      transition: 160ms ease;
+      box-shadow: inset 0 1px 0 var(--phone-inset);
+    }
+    .switch-thumb {
+      display: block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+      transition: 160ms ease;
+      transform: translateX(0);
+    }
+    .switch-toggle input:checked + .switch-track {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .switch-toggle input:checked + .switch-track .switch-thumb {
+      transform: translateX(20px);
+      background: var(--gold-ink);
+    }
 
     /* Divider */
     .divider { height: 1px; background: var(--line); margin: 4px 0; }
 
-    /* ── Welcome (full-bleed, particle canvas) ── */
+    /* â”€â”€ Welcome (full-bleed, particle canvas) â”€â”€ */
     #welcome {
       position: relative;
       background: var(--bg-base);
@@ -505,6 +650,27 @@
       text-shadow: 0 4px 40px rgba(0,0,0,0.5);
     }
     .welcome-tagline em { font-style: italic; color: var(--gold); }
+
+    #home {
+      --bg-base: #0d0b09;
+      --bg-raised: #141009;
+      --bg-card: #1c1710;
+      --bg-hi: #231c13;
+      --ink: #ede5d5;
+      --muted: #7a6f63;
+      --dim: #4a4038;
+      --line: rgba(255,255,255,0.07);
+      --faint: rgba(255,255,255,0.04);
+      --gold: #c9a96e;
+      --gold-dim: rgba(201,169,110,0.14);
+      --green: #6dbf94;
+      --green-bg: rgba(109,191,148,0.12);
+      --tabbar-bg: rgba(13,11,9,0.92);
+      --gold-edge: rgba(201,169,110,0.2);
+      --gold-ink: #0d0b09;
+      background: #141009;
+      color: #ede5d5;
+    }
     .cta-welcome {
       width: 100%;
       border: 1px solid rgba(201,169,110,0.35);
@@ -523,6 +689,23 @@
       transform: translateY(-1px);
     }
 
+    [data-theme="light"] .welcome-tagline {
+      color: #1c140b;
+      text-shadow: none;
+    }
+    [data-theme="light"] .welcome-tagline em {
+      color: #9e6f2c;
+    }
+    [data-theme="light"] .cta-welcome {
+      background: rgba(158,111,44,0.12);
+      border-color: rgba(158,111,44,0.45);
+      color: #1c140b;
+      backdrop-filter: blur(14px);
+    }
+    [data-theme="light"] .cta-welcome:hover {
+      background: rgba(158,111,44,0.22);
+    }
+
     @media (max-width: 740px) {
       .shell { grid-template-columns: 1fr; padding: 20px 16px 40px; }
       .phone { width: 100%; max-width: 390px; }
@@ -534,32 +717,35 @@
 <body>
 <div class="shell">
 
-  <!-- ── Rail ── -->
+  <!-- â”€â”€ Rail â”€â”€ -->
   <aside class="rail">
-    <div class="rail-badge">Windows Preview</div>
-    <h1>LeanCheck<br><em style="font-style:italic;font-weight:300">dark</em></h1>
-    <p class="rail-desc">Warm espresso + gold palette. Every surface, chart, badge, and control updated for dark mode.</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <div class="rail-badge">Windows Preview</div>
+      <button id="theme-toggle" onclick="toggleTheme()" style="border:1px solid var(--line);background:var(--faint);color:var(--muted);border-radius:99px;padding:5px 13px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;transition:140ms ease;" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--muted)'">Dark mode</button>
+    </div>
+    <h1>LeanCheck<br><em style="font-style:italic;font-weight:300">adaptive preview</em></h1>
+    <p class="rail-desc">Dark stays the hero presentation, with a matching light mode for every chart, card, and control. Toggle the preview to inspect both.</p>
     <nav class="nav">
-      <button class="nav-btn active" data-screen="welcome"><span class="icon">✦</span> Welcome</button>
-      <button class="nav-btn" data-screen="home"><span class="icon">◎</span> Home</button>
-      <button class="nav-btn" data-screen="capture"><span class="icon">⊕</span> Capture</button>
-      <button class="nav-btn" data-screen="results"><span class="icon">◈</span> Results</button>
-      <button class="nav-btn" data-screen="history"><span class="icon">≡</span> History</button>
-      <button class="nav-btn" data-screen="settings"><span class="icon">⊙</span> Settings</button>
+      <button class="nav-btn active" data-screen="welcome"><span class="icon">&#10022;</span> Welcome</button>
+      <button class="nav-btn" data-screen="home"><span class="icon">&#9711;</span> Home</button>
+      <button class="nav-btn" data-screen="capture"><span class="icon">&#8853;</span> Capture</button>
+      <button class="nav-btn" data-screen="results"><span class="icon">&#9672;</span> Results</button>
+      <button class="nav-btn" data-screen="history"><span class="icon">&#8801;</span> History</button>
+      <button class="nav-btn" data-screen="settings"><span class="icon">&#9881;</span> Settings</button>
     </nav>
     <div class="change-note">
-      <strong>Palette</strong>
-      Background #0d0b09 · Cards #1c1710 · Gold accent #c9a96e · Cream text #ede5d5 · Green #6dbf94 · Amber #d4915a. Additive particle glow carries through to chart lines and tab indicators.
+      <strong>Theme system</strong>
+      Dark keeps the espresso-and-gold identity. Light keeps the same serif, accent, and calmer hierarchy with brighter cards, softer shadows, and stronger daytime readability.
     </div>
   </aside>
 
-  <!-- ── Phone ── -->
+  <!-- â”€â”€ Phone â”€â”€ -->
   <div class="phone-wrap">
     <div class="phone">
       <div class="notch"></div>
       <div class="status-bar">
         <span style="color:var(--muted)">9:41</span>
-        <div class="status-icons" style="color:var(--dim)">▲ ● ■</div>
+        <div class="status-icons" style="color:var(--dim)">&#9650; &#9679; &#9632;</div>
       </div>
 
       <!-- WELCOME -->
@@ -567,7 +753,7 @@
         <canvas id="welcome-canvas"></canvas>
         <div class="welcome-content">
           <p class="welcome-tagline">See body composition<br>trends powered by<br><em>state-of-the-art AI</em></p>
-          <button class="cta-welcome" onclick="goScreen('capture')">Start First Check-In →</button>
+          <button class="cta-welcome" onclick="goScreen('capture')">Start First Check-In &rarr;</button>
         </div>
       </div>
 
@@ -580,65 +766,45 @@
             <div style="display:flex;align-items:flex-end;gap:4px;margin-bottom:4px;">
               <span class="hero-num">19</span><span class="hero-unit">%</span>
             </div>
-            <div class="delta-pill">↓ 2 pts since Jan</div>
-            <div class="confidence-row">
-              <div class="conf-track"><div class="conf-fill" style="width:65%"></div></div>
-              <span class="conf-label">Medium confidence</span>
-            </div>
+            <div class="delta-pill">&darr; 2 pts since Jan</div>
           </div>
 
           <div class="chart-wrap">
-            <div class="chart-head"><p class="eyebrow">Trend · Jan → Mar</p></div>
-            <svg class="trend" viewBox="0 0 350 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="0" y1="32"  x2="350" y2="32"  stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-              <line x1="0" y1="65"  x2="350" y2="65"  stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-              <line x1="0" y1="98"  x2="350" y2="98"  stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-              <text x="10" y="29"  fill="#4a4038" font-size="10" font-family="DM Sans">22%</text>
-              <text x="10" y="62"  fill="#4a4038" font-size="10" font-family="DM Sans">20%</text>
-              <text x="10" y="95"  fill="#4a4038" font-size="10" font-family="DM Sans">18%</text>
-              <defs>
-                <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%"   stop-color="#c9a96e" stop-opacity="0.18"/>
-                  <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <path d="M 52,88 C 80,88 100,76 130,72 C 160,68 180,62 210,58 C 240,54 270,50 310,42 L 310,110 L 52,110 Z"
-                    fill="url(#areaG)"/>
-              <path d="M 52,88 C 80,88 100,76 130,72 C 160,68 180,62 210,58 C 240,54 270,50 310,42"
-                    stroke="#c9a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="52"  cy="88" r="4" fill="#1c1710" stroke="#c9a96e" stroke-width="2"/>
-              <circle cx="130" cy="72" r="4" fill="#1c1710" stroke="#c9a96e" stroke-width="2"/>
-              <circle cx="210" cy="58" r="4" fill="#1c1710" stroke="#c9a96e" stroke-width="2"/>
-              <circle cx="310" cy="42" r="5.5" fill="#c9a96e" stroke="#1c1710" stroke-width="2.5"/>
-              <rect x="276" y="16" width="64" height="22" rx="8" fill="#231c13" stroke="rgba(201,169,110,0.25)"/>
-              <text x="308" y="31" fill="#c9a96e" font-size="12" font-weight="600" font-family="DM Sans" text-anchor="middle">19%</text>
-              <text x="52"  y="122" fill="#4a4038" font-size="10" font-family="DM Sans" text-anchor="middle">Jan 28</text>
-              <text x="130" y="122" fill="#4a4038" font-size="10" font-family="DM Sans" text-anchor="middle">Feb 5</text>
-              <text x="210" y="122" fill="#4a4038" font-size="10" font-family="DM Sans" text-anchor="middle">Feb 19</text>
-              <text x="310" y="122" fill="#4a4038" font-size="10" font-family="DM Sans" text-anchor="middle">Mar 12</text>
-            </svg>
+            <div class="chart-head">
+              <div class="chart-head-row">
+                <p class="eyebrow" id="home-trend-label">Trend - Jan to Mar</p>
+                <div class="range-picker" id="home-range-picker">
+                  <button class="range-btn" data-range="1D">1D</button>
+                  <button class="range-btn" data-range="1W">1W</button>
+                  <button class="range-btn active" data-range="1M">1M</button>
+                  <button class="range-btn" data-range="3M">3M</button>
+                  <button class="range-btn" data-range="1Y">1Y</button>
+                </div>
+              </div>
+            </div>
+            <svg class="trend" id="home-trend-svg" viewBox="0 0 350 130" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
 
           <div class="row-2">
             <div class="stat-card">
-              <div class="stat-label">Check-ins</div>
-              <div class="stat-val">4</div>
-              <div class="stat-sub">since Jan 28</div>
+              <div class="stat-label">Lean mass</div>
+              <div class="stat-val">144 lb</div>
+              <div class="stat-sub">estimated</div>
             </div>
             <div class="stat-card">
-              <div class="stat-label">Best streak</div>
-              <div class="stat-val">3</div>
-              <div class="stat-sub">weeks</div>
+              <div class="stat-label">Fat mass</div>
+              <div class="stat-val">34 lb</div>
+              <div class="stat-sub">estimated</div>
             </div>
           </div>
 
           <button class="cta cta-primary" onclick="goScreen('capture')">New Check-In</button>
         </div>
         <div class="tab-bar">
-          <button class="tab active" onclick="goScreen('home')"><span class="tab-icon">◎</span><span>Home</span></button>
-          <button class="tab" onclick="goScreen('capture')"><span class="tab-icon">⊕</span><span>Check-in</span></button>
-          <button class="tab" onclick="goScreen('history')"><span class="tab-icon">≡</span><span>History</span></button>
-          <button class="tab" onclick="goScreen('settings')"><span class="tab-icon">⊙</span><span>Settings</span></button>
+          <button class="tab active" onclick="goScreen('home')"><span class="tab-icon">&#9711;</span><span>Home</span></button>
+          <button class="tab" onclick="goScreen('capture')"><span class="tab-icon">&#8853;</span><span>Check-in</span></button>
+          <button class="tab" onclick="goScreen('history')"><span class="tab-icon">&#8801;</span><span>History</span></button>
+          <button class="tab" onclick="goScreen('settings')"><span class="tab-icon">&#9881;</span><span>Settings</span></button>
         </div>
       </div>
 
@@ -647,7 +813,7 @@
         <div class="scroll-area">
 
           <div>
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:9px;font-weight:500;">Step 1 of 2 — Your details</p>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:9px;font-weight:500;">Step 1 of 2 - Your details</p>
             <div class="step-row">
               <div class="step-dot done"></div>
               <div class="step-dot"></div>
@@ -668,7 +834,7 @@
           <div class="divider"></div>
 
           <div>
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:9px;font-weight:500;">Step 2 of 2 — Photos</p>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:9px;font-weight:500;">Step 2 of 2 - Photos</p>
             <div class="step-row">
               <div class="step-dot done"></div>
               <div class="step-dot done"></div>
@@ -679,9 +845,9 @@
             <p class="eyebrow" style="margin-bottom:4px;">Three angles</p>
             <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5;">Neutral posture, form-fitting clothing, consistent lighting.</p>
             <div class="photo-grid">
-              <div class="photo-slot"><span class="slot-icon">↑</span><span>Front</span></div>
-              <div class="photo-slot"><span class="slot-icon">→</span><span>Side</span></div>
-              <div class="photo-slot"><span class="slot-icon">↓</span><span>Back</span></div>
+            <div class="photo-slot"><span class="slot-icon">&uarr;</span><span>Front</span></div>
+            <div class="photo-slot"><span class="slot-icon">&rarr;</span><span>Side</span></div>
+            <div class="photo-slot"><span class="slot-icon">&darr;</span><span>Back</span></div>
             </div>
           </div>
 
@@ -689,10 +855,10 @@
           <button class="cta cta-ghost">Save for later</button>
         </div>
         <div class="tab-bar">
-          <button class="tab" onclick="goScreen('home')"><span class="tab-icon">◎</span><span>Home</span></button>
-          <button class="tab active" onclick="goScreen('capture')"><span class="tab-icon">⊕</span><span>Check-in</span></button>
-          <button class="tab" onclick="goScreen('history')"><span class="tab-icon">≡</span><span>History</span></button>
-          <button class="tab" onclick="goScreen('settings')"><span class="tab-icon">⊙</span><span>Settings</span></button>
+          <button class="tab" onclick="goScreen('home')"><span class="tab-icon">&#9711;</span><span>Home</span></button>
+          <button class="tab active" onclick="goScreen('capture')"><span class="tab-icon">&#8853;</span><span>Check-in</span></button>
+          <button class="tab" onclick="goScreen('history')"><span class="tab-icon">&#8801;</span><span>History</span></button>
+          <button class="tab" onclick="goScreen('settings')"><span class="tab-icon">&#9881;</span><span>Settings</span></button>
         </div>
       </div>
 
@@ -705,27 +871,37 @@
             <div style="display:flex;align-items:flex-end;gap:4px;margin-bottom:4px;">
               <span class="hero-num">19</span><span class="hero-unit">%</span>
             </div>
-            <p style="font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.5;">Lean, stable. Down about 2 points since January.</p>
-            <div class="delta-pill" style="margin-top:10px;">↓ 2 pts since Jan 28</div>
           </div>
 
           <div class="card" style="padding:18px;">
-            <p class="eyebrow" style="margin-bottom:10px;">How confident?</p>
-            <div class="confidence-row" style="margin-top:0;">
-              <div class="conf-track"><div class="conf-fill" style="width:65%"></div></div>
-              <span class="conf-label">Medium</span>
+            <div class="result-bullets">
+              <div class="result-bullet">
+                <span class="result-bullet-dot"></span>
+                <div class="result-bullet-copy">The front and side photos show a relatively tighter waistline through the midsection, which fits a result in this range.</div>
+              </div>
+              <div class="result-bullet">
+                <span class="result-bullet-dot"></span>
+                <div class="result-bullet-copy">The torso still carries some softness, but the overall outline reads more tapered than boxy across the three views.</div>
+              </div>
+              <div class="result-bullet">
+                <span class="result-bullet-dot"></span>
+                <div class="result-bullet-copy">The supporting inputs broadly fit that visual read, so the estimate is not leaning on just one body area.</div>
+              </div>
+              <div class="result-bullet">
+                <span class="result-bullet-dot"></span>
+                <div class="result-bullet-copy">The best way to read this result is as a body-composition range for this specific take, not as a single precise percentage.</div>
+              </div>
             </div>
-            <p style="font-size:13px;color:var(--muted);margin-top:12px;line-height:1.55;">Good lighting and clear angles — all photo estimates carry uncertainty. Focus on the trend, not this number alone.</p>
           </div>
 
           <div class="row-2">
             <div class="stat-card">
               <div class="stat-label">vs last check</div>
-              <div class="stat-val" style="color:var(--green);">−0.8%</div>
+                <div class="stat-val" style="color:var(--green);">-0.8%</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">vs Jan</div>
-              <div class="stat-val" style="color:var(--green);">−2.0%</div>
+                <div class="stat-val" style="color:var(--green);">-2.0%</div>
             </div>
           </div>
 
@@ -733,10 +909,10 @@
           <button class="cta cta-ghost" onclick="goScreen('capture')">Retake</button>
         </div>
         <div class="tab-bar">
-          <button class="tab active" onclick="goScreen('home')"><span class="tab-icon">◎</span><span>Home</span></button>
-          <button class="tab" onclick="goScreen('capture')"><span class="tab-icon">⊕</span><span>Check-in</span></button>
-          <button class="tab" onclick="goScreen('history')"><span class="tab-icon">≡</span><span>History</span></button>
-          <button class="tab" onclick="goScreen('settings')"><span class="tab-icon">⊙</span><span>Settings</span></button>
+          <button class="tab active" onclick="goScreen('home')"><span class="tab-icon">&#9711;</span><span>Home</span></button>
+          <button class="tab" onclick="goScreen('capture')"><span class="tab-icon">&#8853;</span><span>Check-in</span></button>
+          <button class="tab" onclick="goScreen('history')"><span class="tab-icon">&#8801;</span><span>History</span></button>
+          <button class="tab" onclick="goScreen('settings')"><span class="tab-icon">&#9881;</span><span>Settings</span></button>
         </div>
       </div>
 
@@ -745,7 +921,7 @@
         <div class="scroll-area">
 
           <div class="chart-wrap">
-            <div class="chart-head"><p class="eyebrow">Jan → Mar</p></div>
+            <div class="chart-head"><p class="eyebrow">Jan to Mar</p></div>
             <svg class="trend" viewBox="0 0 350 110" fill="none" xmlns="http://www.w3.org/2000/svg">
               <line x1="0" y1="28" x2="350" y2="28" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
               <line x1="0" y1="56" x2="350" y2="56" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
@@ -769,28 +945,44 @@
             </svg>
           </div>
 
-          <div class="history-row">
-            <div><div class="history-date">Mar 12</div><div class="history-val">19%</div></div>
-            <span class="badge badge-med">Medium conf.</span>
-          </div>
-          <div class="history-row">
-            <div><div class="history-date">Feb 19</div><div class="history-val">20%</div></div>
-            <span class="badge badge-med">Medium conf.</span>
-          </div>
-          <div class="history-row">
-            <div><div class="history-date">Feb 5</div><div class="history-val">20%</div></div>
-            <span class="badge badge-hi">High conf.</span>
-          </div>
-          <div class="history-row">
-            <div><div class="history-date">Jan 28</div><div class="history-val">21%</div></div>
-            <span class="badge badge-hi">High conf.</span>
+          <div class="history-table">
+            <div class="history-table-row history-table-head">
+              <div>Date</div>
+              <div>BF %</div>
+              <div style="text-align:right;">Lean</div>
+              <div style="text-align:right;">Fat</div>
+            </div>
+            <div class="history-table-row">
+              <div class="history-table-cell">Mar 12</div>
+              <div class="history-table-cell primary">19%</div>
+              <div class="history-table-cell primary right">144 lb</div>
+              <div class="history-table-cell primary right">34 lb</div>
+            </div>
+            <div class="history-table-row">
+              <div class="history-table-cell">Feb 19</div>
+              <div class="history-table-cell primary">20%</div>
+              <div class="history-table-cell primary right">142 lb</div>
+              <div class="history-table-cell primary right">36 lb</div>
+            </div>
+            <div class="history-table-row">
+              <div class="history-table-cell">Feb 5</div>
+              <div class="history-table-cell primary">20%</div>
+              <div class="history-table-cell primary right">141 lb</div>
+              <div class="history-table-cell primary right">36 lb</div>
+            </div>
+            <div class="history-table-row">
+              <div class="history-table-cell">Jan 28</div>
+              <div class="history-table-cell primary">21%</div>
+              <div class="history-table-cell primary right">140 lb</div>
+              <div class="history-table-cell primary right">38 lb</div>
+            </div>
           </div>
         </div>
         <div class="tab-bar">
-          <button class="tab" onclick="goScreen('home')"><span class="tab-icon">◎</span><span>Home</span></button>
-          <button class="tab" onclick="goScreen('capture')"><span class="tab-icon">⊕</span><span>Check-in</span></button>
-          <button class="tab active" onclick="goScreen('history')"><span class="tab-icon">≡</span><span>History</span></button>
-          <button class="tab" onclick="goScreen('settings')"><span class="tab-icon">⊙</span><span>Settings</span></button>
+          <button class="tab" onclick="goScreen('home')"><span class="tab-icon">&#9711;</span><span>Home</span></button>
+          <button class="tab" onclick="goScreen('capture')"><span class="tab-icon">&#8853;</span><span>Check-in</span></button>
+          <button class="tab active" onclick="goScreen('history')"><span class="tab-icon">&#8801;</span><span>History</span></button>
+          <button class="tab" onclick="goScreen('settings')"><span class="tab-icon">&#9881;</span><span>Settings</span></button>
         </div>
       </div>
 
@@ -803,22 +995,33 @@
             <p style="font-size:14px;color:var(--muted);line-height:1.6;">Photos are used once for analysis, then discarded. Results stay on your iPhone only.</p>
           </div>
 
+          <div class="privacy-item appearance-item">
+            <div class="appearance-copy">
+              <div class="privacy-title">Dark mode</div>
+              <div class="privacy-desc">Switch the rest of LeanCheck between dark and light. Home keeps its signature dark presentation.</div>
+            </div>
+            <label class="switch-toggle" for="settings-theme-switch">
+              <input id="settings-theme-switch" type="checkbox" onchange="setTheme(this.checked)">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
           <div class="privacy-item">
-            <span class="privacy-icon">🔒</span>
+            <span class="privacy-icon">&#128274;</span>
             <div>
               <div class="privacy-title">No ads, no tracking</div>
               <div class="privacy-desc">Your photos and results are never used for advertising or shared with third parties.</div>
             </div>
           </div>
           <div class="privacy-item">
-            <span class="privacy-icon">📱</span>
+            <span class="privacy-icon">&#128241;</span>
             <div>
               <div class="privacy-title">Stored on-device only</div>
               <div class="privacy-desc">Check-in history lives in app-private storage on your iPhone. Delete any entry anytime.</div>
             </div>
           </div>
           <div class="privacy-item">
-            <span class="privacy-icon">⚕️</span>
+              <span class="privacy-icon">&#128274;</span>
             <div>
               <div class="privacy-title">Wellness, not medicine</div>
               <div class="privacy-desc">These estimates are for tracking trends, not clinical diagnosis or medical decisions.</div>
@@ -830,10 +1033,10 @@
           <button class="cta cta-ghost" style="text-align:center;color:var(--danger);border-color:rgba(192,97,74,0.25);">Delete all check-in data</button>
         </div>
         <div class="tab-bar">
-          <button class="tab" onclick="goScreen('home')"><span class="tab-icon">◎</span><span>Home</span></button>
-          <button class="tab" onclick="goScreen('capture')"><span class="tab-icon">⊕</span><span>Check-in</span></button>
-          <button class="tab" onclick="goScreen('history')"><span class="tab-icon">≡</span><span>History</span></button>
-          <button class="tab active" onclick="goScreen('settings')"><span class="tab-icon">⊙</span><span>Settings</span></button>
+          <button class="tab" onclick="goScreen('home')"><span class="tab-icon">&#9711;</span><span>Home</span></button>
+          <button class="tab" onclick="goScreen('capture')"><span class="tab-icon">&#8853;</span><span>Check-in</span></button>
+          <button class="tab" onclick="goScreen('history')"><span class="tab-icon">&#8801;</span><span>History</span></button>
+          <button class="tab active" onclick="goScreen('settings')"><span class="tab-icon">&#9881;</span><span>Settings</span></button>
         </div>
       </div>
 
@@ -842,8 +1045,79 @@
 </div><!-- /shell -->
 
 <script>
-/* ── Navigation ── */
+/* â”€â”€ Theme toggle â”€â”€ */
+let isDark = false;
+function setTheme(nextDark) {
+  isDark = nextDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  const btn = document.getElementById('theme-toggle');
+  const switchEl = document.getElementById('settings-theme-switch');
+  btn.textContent = isDark ? 'Light mode' : 'Dark mode';
+  if (switchEl) switchEl.checked = isDark;
+  // Update WebGL blend mode for particle visibility
+  if (gl) {
+    if (isDark) {
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    } else {
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    }
+  }
+}
+
+function toggleTheme() {
+  setTheme(!isDark);
+}
+
+/* â”€â”€ Navigation â”€â”€ */
 const SCREENS = ['welcome','home','capture','results','history','settings'];
+const HOME_TRENDS = {
+  '1D': {
+    label: 'Trend - Today',
+    points: [
+      { label: '7AM', value: 21, latest: false },
+      { label: '11AM', value: 20, latest: false },
+      { label: '3PM', value: 20, latest: false },
+      { label: 'Now', value: 19, latest: true }
+    ]
+  },
+  '1W': {
+    label: 'Trend - Last 7 days',
+    points: [
+      { label: 'Thu', value: 21, latest: false },
+      { label: 'Sat', value: 20.5, latest: false },
+      { label: 'Mon', value: 20, latest: false },
+      { label: 'Wed', value: 19, latest: true }
+    ]
+  },
+  '1M': {
+    label: 'Trend - Jan to Mar',
+    points: [
+      { label: 'Jan 28', value: 21, latest: false },
+      { label: 'Feb 5', value: 20, latest: false },
+      { label: 'Feb 19', value: 20, latest: false },
+      { label: 'Mar 12', value: 19, latest: true }
+    ]
+  },
+  '3M': {
+    label: 'Trend - Last 3 months',
+    points: [
+      { label: 'Jan 8', value: 23, latest: false },
+      { label: 'Jan 28', value: 21.5, latest: false },
+      { label: 'Feb 19', value: 20.5, latest: false },
+      { label: 'Mar 12', value: 19, latest: true }
+    ]
+  },
+  '1Y': {
+    label: 'Trend - Last 12 months',
+    points: [
+      { label: 'Oct', value: 23, latest: false },
+      { label: 'Dec', value: 22, latest: false },
+      { label: 'Jan', value: 21, latest: false },
+      { label: 'Mar', value: 19, latest: true }
+    ]
+  }
+};
+let selectedHomeRange = '1M';
 
 function goScreen(id) {
   SCREENS.forEach(s => document.getElementById(s).classList.toggle('active', s === id));
@@ -854,7 +1128,90 @@ function goScreen(id) {
 document.querySelectorAll('.nav-btn').forEach(b =>
   b.addEventListener('click', () => goScreen(b.dataset.screen)));
 
-/* ── WebGL Particle System ── */
+function renderHomeTrend() {
+  const chart = HOME_TRENDS[selectedHomeRange];
+  const svg = document.getElementById('home-trend-svg');
+  const label = document.getElementById('home-trend-label');
+  if (!svg || !label || !chart) return;
+
+  label.textContent = chart.label;
+  document.querySelectorAll('#home-range-picker .range-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.range === selectedHomeRange);
+  });
+
+  const points = chart.points;
+  const width = 350;
+  const height = 130;
+  const topPad = 18;
+  const bottomPad = 20;
+  const leftPad = 52;
+  const rightPad = 40;
+  const values = points.map(point => point.value);
+  const minValue = Math.min(...values) - 1;
+  const maxValue = Math.max(...values) + 1;
+  const span = Math.max(maxValue - minValue, 1);
+  const plotHeight = height - topPad - bottomPad;
+  const plotWidth = width - leftPad - rightPad;
+  const coords = points.map((point, index) => {
+    const progressX = points.length === 1 ? 0.5 : index / (points.length - 1);
+    const progressY = (point.value - minValue) / span;
+    return {
+      x: leftPad + (plotWidth * progressX),
+      y: height - bottomPad - (plotHeight * progressY * 0.78) - (plotHeight * 0.08),
+      ...point
+    };
+  });
+  const latest = coords[coords.length - 1];
+
+  const linePath = coords.map((point, index) => {
+    if (index === 0) return `M ${point.x},${point.y}`;
+    const previous = coords[index - 1];
+    const midpoint = (previous.x + point.x) / 2;
+    return `C ${midpoint},${previous.y} ${midpoint},${point.y} ${point.x},${point.y}`;
+  }).join(' ');
+  const areaPath = `${linePath} L ${latest.x},${height - bottomPad} L ${coords[0].x},${height - bottomPad} Z`;
+
+  const gridLines = [topPad + 14, topPad + 47, topPad + 80].map(y =>
+    `<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>`
+  ).join('');
+
+  const dots = coords.map(point => {
+    const radius = point.latest ? 5.5 : 4;
+    const fill = point.latest ? '#c9a96e' : '#1c1710';
+    const stroke = point.latest ? '#1c1710' : '#c9a96e';
+    const strokeWidth = point.latest ? 2.5 : 2;
+    return `<circle cx="${point.x}" cy="${point.y}" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/>`;
+  }).join('');
+
+  const xLabels = coords.map(point =>
+    `<text x="${point.x}" y="122" fill="#4a4038" font-size="10" font-family="DM Sans" text-anchor="middle">${point.label}</text>`
+  ).join('');
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    ${gridLines}
+    <path d="${areaPath}" fill="url(#areaG)"/>
+    <path d="${linePath}" stroke="#c9a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${dots}
+    <rect x="${Math.max(12, latest.x - 34)}" y="${Math.max(8, latest.y - 26)}" width="68" height="22" rx="8" fill="#231c13" stroke="rgba(201,169,110,0.25)"/>
+    <text x="${Math.max(46, latest.x)}" y="${Math.max(23, latest.y - 11)}" fill="#c9a96e" font-size="12" font-weight="600" font-family="DM Sans" text-anchor="middle">${Math.round(latest.value)}%</text>
+    ${xLabels}
+  `;
+}
+
+document.querySelectorAll('#home-range-picker .range-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    selectedHomeRange = button.dataset.range;
+    renderHomeTrend();
+  });
+});
+
+/* â”€â”€ WebGL Particle System â”€â”€ */
 const canvas = document.getElementById('welcome-canvas');
 const gl = canvas.getContext('webgl', { alpha: false, antialias: true });
 let raf = null, prog;
@@ -865,13 +1222,18 @@ const vx = new Float32Array(N), vy = new Float32Array(N);
 const sz = new Float32Array(N), al = new Float32Array(N);
 const ph = new Float32Array(N);
 
-// Three warm colour groups matching app palette
-const PALETTES = [
+// Warm particle groups for each theme
+const DARK_PALETTES = [
   [0.788, 0.663, 0.431],   // gold  #c9a96e
   [0.929, 0.898, 0.835],   // cream #ede5d5
   [0.427, 0.749, 0.580],   // sage  #6dbf94
 ];
-const pCol = Array.from({length: N}, () => PALETTES[Math.floor(Math.random() * PALETTES.length)]);
+const LIGHT_PALETTES = [
+  [0.773, 0.612, 0.341],   // honey #c59c57
+  [0.863, 0.741, 0.529],   // pale gold
+  [0.722, 0.384, 0.157],   // warm amber
+];
+const pCol = Array.from({length: N}, () => Math.floor(Math.random() * DARK_PALETTES.length));
 
 function initParticles() {
   for (let i = 0; i < N; i++) {
@@ -943,10 +1305,16 @@ function render(t) {
   raf = requestAnimationFrame(render);
   const W = canvas.width, H = canvas.height;
   gl.viewport(0, 0, W, H);
-  gl.clearColor(0.051, 0.043, 0.035, 1.0);
+  if (isDark) {
+    gl.clearColor(0.051, 0.043, 0.035, 1.0);
+  } else {
+    gl.clearColor(0.957, 0.929, 0.878, 1.0);
+  }
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.useProgram(prog);
   gl.uniform2f(resLoc, W, H);
+  const palettes = isDark ? DARK_PALETTES : LIGHT_PALETTES;
+  const alphaBoost = isDark ? 1.0 : 1.16;
 
   for (let i = 0; i < N; i++) {
     px[i] += vx[i]; py[i] += vy[i];
@@ -956,11 +1324,15 @@ function render(t) {
     posArr[i*2]   = px[i] * W;
     posArr[i*2+1] = py[i] * H;
     szArr[i]      = sz[i] * pulse;
-    alArr[i]      = al[i] * pulse;
+    alArr[i]      = Math.min(al[i] * pulse * alphaBoost, 0.92);
   }
 
-  for (const col of PALETTES) {
-    const idx = pCol.reduce((a, c, i) => { if (c === col) a.push(i); return a; }, []);
+  for (let colorIndex = 0; colorIndex < palettes.length; colorIndex += 1) {
+    const col = palettes[colorIndex];
+    const idx = [];
+    for (let particleIndex = 0; particleIndex < pCol.length; particleIndex += 1) {
+      if (pCol[particleIndex] === colorIndex) idx.push(particleIndex);
+    }
     if (!idx.length) continue;
     const gP = new Float32Array(idx.length * 2);
     const gS = new Float32Array(idx.length);
@@ -1007,11 +1379,15 @@ function stopParticles() {
 }
 
 window.addEventListener('load', () => {
+  setTheme(isDark);
   resizeCanvas();
   initGL();
   initParticles();
+  renderHomeTrend();
   raf = requestAnimationFrame(render);
 });
 </script>
 </body>
 </html>
+
+

@@ -34,16 +34,7 @@ struct HistoryView: View {
                 } else {
                     historyChart
 
-                    LazyVStack(spacing: 12) {
-                        ForEach(entries) { entry in
-                            NavigationLink {
-                                EntryDetailView(entry: entry, dependencies: dependencies)
-                            } label: {
-                                HistoryRow(entry: entry)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
+                    historyTable
                 }
             }
             .padding(20)
@@ -127,62 +118,132 @@ struct HistoryView: View {
 
         return "\(oldest.formatted(.dateTime.month(.abbreviated))) to \(newest.formatted(.dateTime.month(.abbreviated)))"
     }
+
+    private var historyTable: some View {
+        VStack(spacing: 0) {
+            HistoryTableHeaderRow()
+
+            ForEach(entries) { entry in
+                Rectangle()
+                    .fill(AppTheme.divider)
+                    .frame(height: 1)
+
+                NavigationLink {
+                    EntryDetailView(entry: entry, dependencies: dependencies)
+                } label: {
+                    HistoryTableRow(entry: entry)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .surfaceCard()
+    }
 }
 
-private struct HistoryRow: View {
+private enum HistoryTableMetrics {
+    static let dateWidth: CGFloat = 72
+    static let bodyFatWidth: CGFloat = 50
+    static let leanWidth: CGFloat = 70
+    static let fatWidth: CGFloat = 70
+}
+
+private struct HistoryTableHeaderRow: View {
+    var body: some View {
+        HStack(spacing: 0) {
+            HistoryTableHeaderCell(label: "Date", width: HistoryTableMetrics.dateWidth, alignment: .leading)
+            HistoryTableHeaderCell(label: "BF %", width: HistoryTableMetrics.bodyFatWidth, alignment: .leading)
+            HistoryTableHeaderCell(label: "Lean", width: HistoryTableMetrics.leanWidth, alignment: .trailing)
+            HistoryTableHeaderCell(label: "Fat", width: HistoryTableMetrics.fatWidth, alignment: .trailing)
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 8)
+    }
+}
+
+private struct HistoryTableHeaderCell: View {
+    let label: String
+    let width: CGFloat
+    let alignment: Alignment
+
+    var body: some View {
+        Text(label)
+            .font(AppTypography.sans(11, weight: .semibold))
+            .textCase(.uppercase)
+            .tracking(1.2)
+            .foregroundStyle(AppTheme.textSecondary)
+            .frame(width: width, alignment: alignment)
+    }
+}
+
+private struct HistoryTableRow: View {
     let entry: StoredEntry
 
-    private var badgeColor: Color {
-        switch entry.confidence {
-        case .high:
-            return AppTheme.quietTint
-        case .medium:
-            return AppTheme.warningTint
-        case .low:
-            return AppTheme.textSecondary
+    private var bodyFatText: String {
+        guard let midpoint = entry.midpoint else {
+            return "--"
         }
+
+        return "\(Int(midpoint.rounded()))%"
     }
 
-    private var badgeBackground: Color {
-        switch entry.confidence {
-        case .high:
-            return AppTheme.successBackground
-        case .medium:
-            return AppTheme.warningBackground
-        case .low:
-            return AppTheme.secondaryBackground
+    private var leanMassText: String {
+        guard let breakdown = entry.estimatedMassBreakdownPounds else {
+            return "--"
         }
+
+        return "\(breakdown.leanMassRoundedPounds) lb"
+    }
+
+    private var fatMassText: String {
+        guard let breakdown = entry.estimatedMassBreakdownPounds else {
+            return "--"
+        }
+
+        return "\(breakdown.fatMassRoundedPounds) lb"
     }
 
     var body: some View {
-        HStack(spacing: 14) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(entry.createdAt.formatted(.dateTime.month(.abbreviated).day()))
-                    .font(AppTypography.sans(12, weight: .semibold))
-                    .textCase(.uppercase)
-                    .foregroundStyle(AppTheme.textSecondary)
-
-                if let midpoint = entry.midpoint {
-                    Text("\(Int(midpoint.rounded()))%")
-                        .font(AppTypography.display(26, weight: .medium))
-                        .foregroundStyle(AppTheme.textPrimary)
-                } else {
-                    Text(entry.displayRange)
-                        .font(AppTypography.display(22, weight: .medium))
-                        .foregroundStyle(AppTheme.textPrimary)
-                }
-            }
-
-            Spacer()
-
-            Text("\(entry.confidence.title) conf.")
-                .font(AppTypography.sans(11, weight: .semibold))
-                .foregroundStyle(badgeColor)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(badgeBackground)
-                .clipShape(Capsule())
+        HStack(spacing: 0) {
+            HistoryTableValueCell(
+                text: entry.createdAt.formatted(.dateTime.month(.abbreviated).day()),
+                width: HistoryTableMetrics.dateWidth,
+                alignment: .leading
+            )
+            HistoryTableValueCell(
+                text: bodyFatText,
+                width: HistoryTableMetrics.bodyFatWidth,
+                alignment: .leading,
+                isPrimary: true
+            )
+            HistoryTableValueCell(
+                text: leanMassText,
+                width: HistoryTableMetrics.leanWidth,
+                alignment: .trailing,
+                isPrimary: true
+            )
+            HistoryTableValueCell(
+                text: fatMassText,
+                width: HistoryTableMetrics.fatWidth,
+                alignment: .trailing,
+                isPrimary: true
+            )
+            Spacer(minLength: 0)
         }
-        .surfaceCard()
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+    }
+}
+
+private struct HistoryTableValueCell: View {
+    let text: String
+    let width: CGFloat
+    let alignment: Alignment
+    var isPrimary = false
+
+    var body: some View {
+        Text(text)
+            .font(isPrimary ? AppTypography.sans(13, weight: .semibold) : AppTypography.sans(12))
+            .foregroundStyle(isPrimary ? AppTheme.textPrimary : AppTheme.textSecondary)
+            .frame(width: width, alignment: alignment)
     }
 }

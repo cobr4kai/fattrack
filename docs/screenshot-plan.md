@@ -4,7 +4,7 @@
 
 Headline: Read the trend, not the noise
 
-Visual: Premium results screen with a strong body-fat range, confidence label, and a restrained trend sparkline that makes the payoff feel immediate, calm, and worth paying for.
+Visual: Premium results screen with a strong body-fat estimate and four clear explanation bullets that make the payoff feel immediate, calm, and worth paying for.
 
 ## Screenshot 2
 
@@ -35,6 +35,7 @@ Visual: Welcome screen paired with the three-photo capture guide, showing a firs
 - monochrome or restrained palette
 - spacious margins
 - calm, direct copy
+- dark-first App Store presentation, while the shipped app still supports system light mode
 - no macho or bro-science styling
 - no checklist/internal-design voice
 - every frame should communicate a premium outcome, not just a step in the flow

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ConfidenceMeter: View {
     let level: ConfidenceLevel
+    var showsLabel = true
 
     private var fillWidth: CGFloat {
         switch level {
@@ -24,7 +25,7 @@ struct ConfidenceMeter: View {
                     Capsule()
                         .fill(
                             LinearGradient(
-                                colors: [AppTheme.accent, Color(red: 0.91, green: 0.79, blue: 0.54)],
+                                colors: [AppTheme.accent, AppTheme.accentHighlight],
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )
@@ -34,9 +35,11 @@ struct ConfidenceMeter: View {
             }
             .frame(height: 6)
 
-            Text("\(level.title) confidence")
-                .font(AppTypography.sans(12, weight: .medium))
-                .foregroundStyle(AppTheme.textSecondary)
+            if showsLabel {
+                Text("\(level.title) confidence")
+                    .font(AppTypography.sans(12, weight: .medium))
+                    .foregroundStyle(AppTheme.textSecondary)
+            }
         }
     }
 }

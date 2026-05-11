@@ -4,6 +4,12 @@
   "body_fat_range_low": 18,
   "body_fat_range_high": 22,
   "confidence": "medium",
+  "explanation_bullets": [
+    "The front and side photos show a relatively tighter waistline through the midsection, which fits a result in this range.",
+    "The torso still carries some softness, but the outline reads more tapered than boxy across the three views.",
+    "The supporting inputs broadly match that visual read, so the estimate is not leaning on just one body area.",
+    "The best way to read this result is as a body-composition range for this specific take, not as a single precise percentage."
+  ],
   "summary": "Visual cues and the supplied body inputs support a moderate-confidence estimate in the high-teens to low-twenties range.",
   "limitations": "Photo-based estimates can shift with lighting, posture, lens distortion, and how standardized the photos are over time.",
   "recapture_guidance": "Keep the same distance, even lighting, and consistent clothing for your next check-in."

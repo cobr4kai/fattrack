@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 struct SettingsView: View {
+    @AppStorage(AppAppearancePreference.storageKey) private var appearancePreference = AppAppearancePreference.defaultValue.rawValue
     @Environment(\.modelContext) private var modelContext
     @Query private var entries: [StoredEntry]
     @State private var isShowingDeleteAllPrompt = false
@@ -27,6 +28,8 @@ struct SettingsView: View {
                         .foregroundStyle(AppTheme.textSecondary)
                 }
                 .heroPanel()
+
+                AppearanceCard(isDarkMode: isDarkModeBinding)
 
                 PrivacyFactRow(
                     symbol: "lock.fill",
@@ -95,6 +98,45 @@ struct SettingsView: View {
             deletionError = error.localizedDescription
             isShowingDeletionError = true
         }
+    }
+
+    private var isDarkModeBinding: Binding<Bool> {
+        Binding(
+            get: { currentAppearance == .dark },
+            set: { appearancePreference = $0 ? AppAppearancePreference.dark.rawValue : AppAppearancePreference.light.rawValue }
+        )
+    }
+
+    private var currentAppearance: AppAppearancePreference {
+        AppAppearancePreference(rawValue: appearancePreference) ?? .light
+    }
+}
+
+private struct AppearanceCard: View {
+    @Binding var isDarkMode: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Appearance")
+                .font(AppTypography.sans(11, weight: .semibold))
+                .textCase(.uppercase)
+                .tracking(1.2)
+                .foregroundStyle(AppTheme.textSecondary)
+
+            Toggle(isOn: $isDarkMode) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Dark mode")
+                        .font(AppTypography.sans(15, weight: .semibold))
+                        .foregroundStyle(AppTheme.textPrimary)
+
+                    Text("Switch the rest of LeanCheck between dark and light. Home keeps its signature dark presentation.")
+                        .font(AppTypography.sans(13))
+                        .foregroundStyle(AppTheme.textSecondary)
+                }
+            }
+            .tint(AppTheme.accent)
+        }
+        .surfaceCard()
     }
 }
 

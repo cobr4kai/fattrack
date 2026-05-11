@@ -3,6 +3,7 @@ import SwiftUI
 
 struct TrackHomeView: View {
     @Query(sort: \StoredEntry.createdAt, order: .reverse) private var entries: [StoredEntry]
+    @State private var selectedWindow: TrendWindow = .month
 
     let onCreateEstimate: () -> Void
 
@@ -11,30 +12,42 @@ struct TrackHomeView: View {
     }
 
     private var trendData: [TrendDatum] {
-        let recent = Array(entries.prefix(4).reversed())
-        let data = recent.compactMap { entry -> TrendDatum? in
+        guard let referenceDate = latestTrendEntry?.createdAt else {
+            return selectedWindow.sampleData
+        }
+
+        let filteredEntries = entries
+            .filter { entry in
+                guard entry.midpoint != nil else {
+                    return false
+                }
+
+                return selectedWindow.contains(entry.createdAt, relativeTo: referenceDate)
+            }
+            .sorted(by: { $0.createdAt < $1.createdAt })
+
+        let data = filteredEntries.compactMap { entry -> TrendDatum? in
             guard let midpoint = entry.midpoint else {
                 return nil
             }
 
             return TrendDatum(
                 id: entry.id,
-                label: entry.createdAt.formatted(.dateTime.month(.abbreviated).day()),
+                label: selectedWindow.label(for: entry.createdAt),
                 value: midpoint,
-                isLatest: entry.id == latestEntry?.id
+                isLatest: entry.id == latestTrendEntry?.id
             )
         }
 
         if data.isEmpty {
-            return [
-                TrendDatum(label: "Jan 28", value: 21, isLatest: false),
-                TrendDatum(label: "Feb 5", value: 20, isLatest: false),
-                TrendDatum(label: "Feb 19", value: 20, isLatest: false),
-                TrendDatum(label: "Mar 12", value: 19, isLatest: true)
-            ]
+            return selectedWindow.sampleData
         }
 
-        return data
+        return Array(data.suffix(selectedWindow.maxPoints))
+    }
+
+    private var latestTrendEntry: StoredEntry? {
+        entries.first(where: { $0.midpoint != nil })
     }
 
     private var latestMidpointText: String {
@@ -80,11 +93,14 @@ struct TrackHomeView: View {
             VStack(alignment: .leading, spacing: 16) {
                 HomeMetricCard(
                     midpointText: latestMidpointText,
-                    confidence: latestEntry?.confidence ?? .medium,
                     changeText: changeText
                 )
 
-                TrendChartCard(trendData: trendData)
+                TrendChartCard(
+                    trendData: trendData,
+                    selectedWindow: selectedWindow,
+                    onSelectWindow: { selectedWindow = $0 }
+                )
 
                 HStack(spacing: 12) {
                     MetricStatCard(
@@ -114,7 +130,6 @@ struct TrackHomeView: View {
 
 private struct HomeMetricCard: View {
     let midpointText: String
-    let confidence: ConfidenceLevel
     let changeText: String?
 
     var body: some View {
@@ -137,8 +152,6 @@ private struct HomeMetricCard: View {
             if let changeText {
                 DeltaPill(text: changeText, tone: .positive)
             }
-
-            ConfidenceMeter(level: confidence)
         }
         .heroPanel()
     }
@@ -146,6 +159,8 @@ private struct HomeMetricCard: View {
 
 private struct TrendChartCard: View {
     let trendData: [TrendDatum]
+    let selectedWindow: TrendWindow
+    let onSelectWindow: (TrendWindow) -> Void
 
     private var latestText: String {
         guard let latest = trendData.last?.value else {
@@ -157,11 +172,24 @@ private struct TrendChartCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Trend")
-                .font(AppTypography.sans(11, weight: .semibold))
-                .textCase(.uppercase)
-                .tracking(1.2)
-                .foregroundStyle(AppTheme.textSecondary)
+            HStack(alignment: .center) {
+                Text("Trend")
+                    .font(AppTypography.sans(11, weight: .semibold))
+                    .textCase(.uppercase)
+                    .tracking(1.2)
+                    .foregroundStyle(AppTheme.textSecondary)
+
+                Spacer()
+
+                HStack(spacing: 6) {
+                    ForEach(TrendWindow.allCases) { window in
+                        Button(window.shortTitle) {
+                            onSelectWindow(window)
+                        }
+                        .buttonStyle(TrendWindowButtonStyle(isSelected: window == selectedWindow))
+                    }
+                }
+            }
 
             TrendAreaPlot(trendData: trendData, latestValueText: latestText)
                 .frame(height: 178)
@@ -319,6 +347,129 @@ private struct TrendDatum: Identifiable {
         self.label = label
         self.value = value
         self.isLatest = isLatest
+    }
+}
+
+private enum TrendWindow: String, CaseIterable, Identifiable {
+    case day
+    case week
+    case month
+    case quarter
+    case year
+
+    var id: String { rawValue }
+
+    var shortTitle: String {
+        switch self {
+        case .day: return "1D"
+        case .week: return "1W"
+        case .month: return "1M"
+        case .quarter: return "3M"
+        case .year: return "1Y"
+        }
+    }
+
+    var maxPoints: Int {
+        switch self {
+        case .day: return 4
+        case .week: return 7
+        case .month: return 6
+        case .quarter: return 6
+        case .year: return 6
+        }
+    }
+
+    func contains(_ date: Date, relativeTo referenceDate: Date) -> Bool {
+        let calendar = Calendar.current
+        switch self {
+        case .day:
+            return date >= calendar.date(byAdding: .day, value: -1, to: referenceDate) ?? referenceDate
+        case .week:
+            return date >= calendar.date(byAdding: .day, value: -7, to: referenceDate) ?? referenceDate
+        case .month:
+            return date >= calendar.date(byAdding: .month, value: -1, to: referenceDate) ?? referenceDate
+        case .quarter:
+            return date >= calendar.date(byAdding: .month, value: -3, to: referenceDate) ?? referenceDate
+        case .year:
+            return date >= calendar.date(byAdding: .year, value: -1, to: referenceDate) ?? referenceDate
+        }
+    }
+
+    func label(for date: Date) -> String {
+        switch self {
+        case .day:
+            return date.formatted(.dateTime.hour(.defaultDigits(amPM: .abbreviated)))
+        case .week:
+            return date.formatted(.dateTime.weekday(.abbreviated))
+        case .month:
+            return date.formatted(.dateTime.month(.abbreviated).day())
+        case .quarter:
+            return date.formatted(.dateTime.month(.abbreviated).day())
+        case .year:
+            return date.formatted(.dateTime.month(.abbreviated))
+        }
+    }
+
+    var sampleData: [TrendDatum] {
+        switch self {
+        case .day:
+            return [
+                TrendDatum(label: "7AM", value: 21, isLatest: false),
+                TrendDatum(label: "11AM", value: 20, isLatest: false),
+                TrendDatum(label: "3PM", value: 20, isLatest: false),
+                TrendDatum(label: "Now", value: 19, isLatest: true)
+            ]
+        case .week:
+            return [
+                TrendDatum(label: "Thu", value: 21, isLatest: false),
+                TrendDatum(label: "Sat", value: 20.5, isLatest: false),
+                TrendDatum(label: "Mon", value: 20, isLatest: false),
+                TrendDatum(label: "Wed", value: 19, isLatest: true)
+            ]
+        case .month:
+            return [
+                TrendDatum(label: "Jan 28", value: 21, isLatest: false),
+                TrendDatum(label: "Feb 5", value: 20, isLatest: false),
+                TrendDatum(label: "Feb 19", value: 20, isLatest: false),
+                TrendDatum(label: "Mar 12", value: 19, isLatest: true)
+            ]
+        case .quarter:
+            return [
+                TrendDatum(label: "Jan 8", value: 23, isLatest: false),
+                TrendDatum(label: "Jan 28", value: 21.5, isLatest: false),
+                TrendDatum(label: "Feb 19", value: 20.5, isLatest: false),
+                TrendDatum(label: "Mar 12", value: 19, isLatest: true)
+            ]
+        case .year:
+            return [
+                TrendDatum(label: "Oct", value: 23, isLatest: false),
+                TrendDatum(label: "Dec", value: 22, isLatest: false),
+                TrendDatum(label: "Jan", value: 21, isLatest: false),
+                TrendDatum(label: "Mar", value: 19, isLatest: true)
+            ]
+        }
+    }
+}
+
+private struct TrendWindowButtonStyle: ButtonStyle {
+    let isSelected: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(AppTypography.sans(11, weight: .semibold))
+            .foregroundStyle(isSelected ? AppTheme.primaryButtonText : AppTheme.textSecondary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .fill(isSelected ? AppTheme.accent : AppTheme.raisedBackground)
+            )
+            .overlay {
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .stroke(isSelected ? AppTheme.accent : AppTheme.divider, lineWidth: 1)
+            }
+            .opacity(configuration.isPressed ? 0.88 : 1)
+            .animation(.easeOut(duration: 0.18), value: configuration.isPressed)
     }
 }
 

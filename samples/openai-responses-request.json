@@ -19,6 +19,7 @@
           "body_fat_range_low",
           "body_fat_range_high",
           "confidence",
+          "explanation_bullets",
           "summary",
           "limitations",
           "recapture_guidance"
@@ -42,6 +43,11 @@
             "type": "string",
             "enum": ["low", "medium", "high"]
           },
+          "explanation_bullets": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 220 },
+            "maxItems": 4
+          },
           "summary": { "type": "string", "minLength": 1, "maxLength": 280 },
           "limitations": { "type": "string", "minLength": 1, "maxLength": 280 },
           "recapture_guidance": { "type": "string", "minLength": 1, "maxLength": 280 }
@@ -55,7 +61,7 @@
       "content": [
         {
           "type": "input_text",
-          "text": "You are analyzing standardized fitness progress photos for wellness tracking only. You are not a clinician and must not make medical, diagnostic, or treatment claims. Estimate an overall body-fat range only when image quality is sufficient."
+          "text": "You are analyzing standardized fitness progress photos for wellness tracking only. You are not a clinician and must not make medical, diagnostic, or treatment claims. Estimate an overall body-fat range only when image quality is sufficient. Never provide an exact body-fat percentage. Use short, neutral, non-judgmental language. For quality-pass responses, provide exactly four explanation_bullets that explain the most recent estimated range in plain English. Write the explanation_bullets as plain bullet sentences with no mini-headings or labels. Ground the explanation_bullets in visible body-shape cues from the photos, especially the waist, midsection, torso taper, side profile, or overall outline. Use the supporting inputs only as broad relative context and never quote exact input values or repeat raw measurements. Do not compare against prior check-ins, mention trends, or dedicate a full bullet to confidence alone. Avoid generic caution-heavy filler; make the bullets feel like an interpretation of this specific take."
         }
       ]
     },
@@ -64,7 +70,7 @@
       "content": [
         {
           "type": "input_text",
-          "text": "Task: evaluate three standardized physique photos (front, side, back) plus basic body inputs. Return only the JSON object required by the schema. Inputs: height_cm=178, weight_kg=81.4, sex=male, age_years=31, waist_cm=89."
+          "text": "Task: evaluate three standardized physique photos (front, side, back) plus basic body inputs. Return only the JSON object required by the schema. If quality is sufficient, return exactly four explanation_bullets. explanation_bullets should cover: visible waist or midsection cues, another visible proportion cue, how the supporting inputs broadly fit the visual read, and how to interpret the displayed range for this take only. explanation_bullets must not mention prior check-ins, trends, or raw measurement values. explanation_bullets should sound direct and explanatory rather than overly cautious. If quality fails, return explanation_bullets as an empty array. Inputs: height_cm=178, weight_kg=81.4, sex=male, age_years=31, waist_cm=89."
         },
         {
           "type": "input_image",

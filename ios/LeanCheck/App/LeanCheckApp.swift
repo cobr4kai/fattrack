@@ -3,6 +3,7 @@ import SwiftUI
 
 @main
 struct LeanCheckApp: App {
+    @AppStorage(AppAppearancePreference.storageKey) private var appearancePreference = AppAppearancePreference.defaultValue.rawValue
     private let dependencies = AppDependencies.live
     private let modelContainer: ModelContainer
 
@@ -19,7 +20,12 @@ struct LeanCheckApp: App {
     var body: some Scene {
         WindowGroup {
             RootView(dependencies: dependencies)
+                .preferredColorScheme(currentAppearance.colorScheme)
         }
         .modelContainer(modelContainer)
+    }
+
+    private var currentAppearance: AppAppearancePreference {
+        AppAppearancePreference(rawValue: appearancePreference) ?? .light
     }
 }

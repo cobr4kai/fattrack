@@ -33,6 +33,8 @@ See [samples/analyze-request.sample.json](/Users/manee/OneDrive/Desktop/fattrack
 - `body_fat_range_low: number | null`
 - `body_fat_range_high: number | null`
 - `confidence: "low" | "medium" | "high"`
+- `explanation_bullets: string[]`
+  Four photo-led, measurement-informed bullets for the latest check-in only, with no exact input values or trend comparisons.
 - `summary: string`
 - `limitations: string`
 - `recapture_guidance: string`
@@ -49,4 +51,3 @@ The backend sends:
 - a strict JSON schema via the Responses API `text.format`
 
 See [samples/openai-responses-api-request.sample.json](/Users/manee/OneDrive/Desktop/fattrack/samples/openai-responses-api-request.sample.json).
-

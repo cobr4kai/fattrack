@@ -4,6 +4,12 @@
   "body_fat_range_low": 16,
   "body_fat_range_high": 20,
   "confidence": "medium",
+  "explanation_bullets": [
+    "The visible waist and lower-abdomen shape read relatively controlled in the front and side photos, which supports this range.",
+    "Across the three angles, the torso outline shows some softness but still keeps a noticeable taper from chest to waist.",
+    "The supporting inputs broadly fit that visual balance, so the estimate reflects the overall proportions rather than one isolated cue.",
+    "This range is best read as the app's interpretation of this specific check-in, not as an exact body-fat measurement."
+  ],
   "summary": "The photos and measurements support a moderate-confidence body composition estimate within this range.",
   "limitations": "Photo-based estimates depend on pose, lighting, clothing, and image quality, so the range should be used for trend tracking only.",
   "recapture_guidance": "Use the same lighting, posture, and distance next time for better consistency."

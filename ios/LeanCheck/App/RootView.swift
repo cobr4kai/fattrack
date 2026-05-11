@@ -16,6 +16,7 @@ struct RootView: View {
                     presentCapture()
                 }
             }
+            .environment(\.colorScheme, .dark)
             .tabItem {
                 Label("Home", systemImage: "house")
             }

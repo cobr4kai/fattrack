@@ -7,7 +7,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
             .background(AppTheme.accent.opacity(configuration.isPressed ? 0.9 : 1))
-            .foregroundStyle(AppTheme.background)
+            .foregroundStyle(AppTheme.primaryButtonText)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             .shadow(color: AppTheme.accentDim.opacity(configuration.isPressed ? 0.2 : 0.45), radius: 14, y: 8)
     }

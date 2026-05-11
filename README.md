@@ -6,7 +6,7 @@ LeanCheck is a production-minded v1 scaffold for a paid iPhone app that estimate
 
 - `backend/` is a runnable TypeScript service with strict request validation, OpenAI Responses API integration, normalization, rate limiting, and tests.
 - `shared/` contains the analysis contracts and strict JSON schema used by both the backend and the iOS source tree.
-- `ios/` contains a SwiftUI-first app scaffold plus an `XcodeGen` project spec that is ready to generate on macOS.
+- `ios/` contains a SwiftUI-first app scaffold plus an `XcodeGen` project spec that is ready to generate on macOS, with a dark-first visual system and a Settings toggle for light or dark appearance.
 - `docs/` contains architecture notes, App Review posture, privacy docs, onboarding copy, App Store copy, launch materials, and a self-critique.
 - `samples/` contains example backend and OpenAI payloads.
 
@@ -57,6 +57,7 @@ When you switch to the MacBook:
 6. For production/device builds, leave `APIRequiresAppAttest` enabled and set the backend `APPLE_TEAM_IDENTIFIER` to your Apple team.
 7. For simulator-only local development, disable `APIRequiresAppAttest` because Apple App Attest is not available there.
 8. Build and run on an iPhone simulator or device.
+9. Validate both light and dark appearance, including the Settings theme toggle.
 
 ## Deployment recommendation
 

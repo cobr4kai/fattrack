@@ -8,7 +8,7 @@
 - Required inputs: height, weight, sex
 - Optional inputs: age, waist measurement
 - Server-side OpenAI analysis via a secure backend service
-- Results screen with range, confidence, summary, limitations, and recapture guidance
+- Results screen with range, photo-led explanatory bullets, and recapture guidance
 - Local save to on-device history
 - History list plus simple midpoint trend chart
 - Entry detail view with local photo review and deletion

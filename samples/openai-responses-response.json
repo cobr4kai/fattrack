@@ -7,6 +7,7 @@
   "body_fat_range_low": null,
   "body_fat_range_high": null,
   "confidence": "low",
+  "explanation_bullets": [],
   "summary": "The current photos are not consistent enough for a reliable body composition estimate.",
   "limitations": "Lighting and framing make it difficult to compare body contours across the three views.",
   "recapture_guidance": "Retake all three photos with brighter even lighting, the same distance, and the full torso and legs visible."

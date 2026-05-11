@@ -50,31 +50,20 @@ struct ResultsView: View {
         return "\(sign)\(String(format: "%.1f", abs(delta)))%"
     }
 
+    private var resultBullets: [String] {
+        response.explanationBullets
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if response.qualityPass {
                     ResultMetricCard(
                         dateText: Date.now.formatted(date: .abbreviated, time: .omitted),
-                        midpointText: latestMidpointText,
-                        summary: response.summary,
-                        changeText: existingEntries.isEmpty ? nil : "Trend over time matters more than one result."
+                        midpointText: latestMidpointText
                     )
 
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("How confident?")
-                            .font(AppTypography.sans(11, weight: .semibold))
-                            .textCase(.uppercase)
-                            .tracking(1.2)
-                            .foregroundStyle(AppTheme.textSecondary)
-
-                        ConfidenceMeter(level: response.confidence)
-
-                        Text(response.limitations)
-                            .font(AppTypography.sans(13))
-                            .foregroundStyle(AppTheme.textSecondary)
-                    }
-                    .surfaceCard()
+                    ResultExplanationCard(bullets: resultBullets)
 
                     HStack(spacing: 12) {
                         MetricStatCard(label: "vs last check", value: vsLastText, detail: nil, valueColor: AppTheme.quietTint)
@@ -157,8 +146,6 @@ struct ResultsView: View {
 private struct ResultMetricCard: View {
     let dateText: String
     let midpointText: String
-    let summary: String
-    let changeText: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -175,14 +162,6 @@ private struct ResultMetricCard: View {
                 Text("%")
                     .font(AppTypography.sans(26, weight: .light))
                     .foregroundStyle(AppTheme.textSecondary)
-            }
-
-            Text(summary)
-                .font(AppTypography.sans(13))
-                .foregroundStyle(AppTheme.textSecondary)
-
-            if let changeText {
-                DeltaPill(text: changeText)
             }
         }
         .heroPanel()
@@ -209,6 +188,28 @@ private struct NotesCard: View {
     }
 
     var body: some View { bodyView }
+}
+
+private struct ResultExplanationCard: View {
+    let bullets: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            ForEach(bullets, id: \.self) { bullet in
+                HStack(alignment: .top, spacing: 10) {
+                    Circle()
+                        .fill(AppTheme.accent)
+                        .frame(width: 7, height: 7)
+                        .padding(.top, 5)
+
+                    Text(bullet)
+                        .font(AppTypography.sans(13))
+                        .foregroundStyle(AppTheme.textSecondary)
+                }
+            }
+        }
+        .surfaceCard()
+    }
 }
 
 private struct FailedResultCard: View {

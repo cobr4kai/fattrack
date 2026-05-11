@@ -17,7 +17,7 @@ LeanCheck is a paid wellness and fitness tracking app. It estimates a body-fat r
 ## Suggested reviewer notes
 
 - The app estimates a body-fat range for wellness tracking only and is not presented as a medical product.
-- Results are framed as estimates with confidence and limitations, not as exact or clinical measurements.
+- Results are framed as estimates with photo-led explanation bullets and limitations, not as exact or clinical measurements.
 - Selected photos and body inputs are sent securely for one-time analysis only when the user requests an estimate.
 - When the user chooses to save an entry, LeanCheck stores the record and photos locally in app-private storage on the device.
 - The app can optionally use the camera for capture, with a photo library fallback.

@@ -7,6 +7,7 @@
 - Onboarding shown as a first-launch full-screen flow
 - Feature-first structure instead of heavy modularization
 - Local state in views where possible, with thin services for persistence and networking
+- A shared semantic theme layer so the app stays dark-first while letting users switch between light and dark in Settings
 
 ## Data boundaries
 
@@ -27,6 +28,5 @@
 - Generate the Xcode project from `ios/project.yml`
 - Build, run, and debug in simulator
 - Validate camera/photo permissions
-- Check SwiftUI previews and dynamic type behavior
+- Check SwiftUI previews, light/dark appearance, and dynamic type behavior
 - Prepare signing, archive, TestFlight, and screenshots
-

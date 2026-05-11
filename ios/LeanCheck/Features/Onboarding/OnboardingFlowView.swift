@@ -93,12 +93,14 @@ private struct GuideRow: View {
 }
 
 private struct WelcomeParticleHero: View {
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
         TimelineView(.animation(minimumInterval: 1 / 20)) { timeline in
             let time = timeline.date.timeIntervalSinceReferenceDate
 
             Canvas { context, size in
-                let colors: [Color] = [AppTheme.accent, AppTheme.textPrimary.opacity(0.85), AppTheme.quietTint]
+                let colors = particleColors
                 context.addFilter(.blur(radius: 18))
 
                 for index in 0..<46 {
@@ -110,7 +112,7 @@ private struct WelcomeParticleHero: View {
 
                     context.fill(
                         Path(ellipseIn: CGRect(x: x, y: y, width: radius, height: radius)),
-                        with: .color(color.opacity(0.08))
+                        with: .color(color.opacity(particleOpacity))
                     )
                 }
             }
@@ -118,12 +120,30 @@ private struct WelcomeParticleHero: View {
                 LinearGradient(
                     colors: [
                         AppTheme.background,
-                        Color(red: 0.07, green: 0.055, blue: 0.04)
+                        AppTheme.heroBackdropBottom
                     ],
                     startPoint: .top,
                     endPoint: .bottom
                 )
             )
+        }
+    }
+
+    private var particleColors: [Color] {
+        switch colorScheme {
+        case .light:
+            return [AppTheme.accentHighlight, AppTheme.accent, AppTheme.warningTint]
+        default:
+            return [AppTheme.accent, AppTheme.textPrimary.opacity(0.85), AppTheme.quietTint]
+        }
+    }
+
+    private var particleOpacity: Double {
+        switch colorScheme {
+        case .light:
+            return 0.11
+        default:
+            return 0.08
         }
     }
 }
